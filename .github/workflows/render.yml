@@ -1,0 +1,56 @@
+name: Render Remotion video
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'src/**'
+      - 'package.json'
+      - 'scripts/**'
+      - '.github/workflows/render.yml'
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Install Linux deps for headless Chrome & Noto Color Emoji
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq \
+            fonts-noto-color-emoji \
+            libnss3 \
+            libatk1.0-0 \
+            libatk-bridge2.0-0 \
+            libcups2 \
+            libx11-xcb1 \
+            libxcomposite1 \
+            libxdamage1 \
+            libxshmfence1 \
+            libxss1 \
+            libxtst6 \
+            libgbm1 \
+            libasound2
+
+      - name: Generate placeholder SFX (missing only)
+        run: python3 scripts/make_sfx.py
+
+      - name: Render 30s video
+        run: npx remotion render src/index.ts TestComposition out/test_30s.mp4 --codec=h264 --crf=18
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-30s-video
+          path: out/test_30s.mp4

@@ -1,0 +1,17 @@
+{
+  "duration": 30,
+  "fps": 60,
+  "width": 1920,
+  "height": 1080,
+  "typingSpeed": 26,
+  "dialogue": [
+    { "t": 0, "speaker": "user", "text": "hey ai count to five for me real quick", "zoom": "input" },
+    { "t": 3, "speaker": "ai", "text": "Easy. One, two, three, four...", "zoom": "reply" },
+    { "t": 7, "speaker": "ai", "text": "uhhh. what comes after four again?", "zoom": "reply" },
+    { "t": 11, "speaker": "ai", "text": "I'm a frontier reasoning model. This is trivial.", "zoom": "reply" },
+    { "t": 15, "speaker": "ai", "text": "The answer is... potato.", "zoom": "reply" },
+    { "t": 19, "speaker": "emoji", "text": "🤦‍♂️", "zoom": "emoji", "sfx": "bass_boom" },
+    { "t": 23, "speaker": "ai", "text": "fine. 1, 2, 3, 4, 5. nailed it.", "zoom": "reply" },
+    { "t": 27, "speaker": "emoji", "text": "🎉", "zoom": "emoji", "sfx": "pop_chime" }
+  ]
+}
