@@ -2,6 +2,15 @@ name: Render Remotion video
 
 on:
   workflow_dispatch:
+    inputs:
+      mode:
+        description: "preview (25s fast check) or full (5-6 min video)"
+        required: true
+        default: "preview"
+        type: choice
+        options:
+          - preview
+          - full
   push:
     branches:
       - main
@@ -9,7 +18,13 @@ on:
       - "src/**"
       - "package.json"
       - "scripts/**"
+      - "public/sfx/**"
+      - "public/bgm/**"
       - ".github/workflows/render.yml"
+
+concurrency:
+  group: render-chat-video
+  cancel-in-progress: true
 
 permissions:
   contents: read
@@ -26,34 +41,49 @@ jobs:
         with:
           node-version: "20"
 
-      - name: Install emoji font
+      - name: Install ffmpeg and fonts
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y -qq fonts-noto-color-emoji
+          sudo apt-get install -y -qq ffmpeg fonts-noto-color-emoji fonts-roboto fonts-liberation
+          sudo apt-get install -y -qq fonts-inter || true
+          sudo fc-cache -f
+          fc-list : family | grep -iE "noto color|roboto|inter" | sort -u | head -n 10
 
       - name: Install npm dependencies
         run: npm install --no-audit --no-fund
 
-      - name: Generate placeholder SFX
-        run: python3 scripts/make_sfx.py
+      - name: Mix master audio track
+        run: python3 scripts/mix_audio.py
 
-      - name: Show versions
-        run: npx remotion versions
+      - name: Select target mode
+        id: target
+        run: |
+          MODE="${{ github.event.inputs.mode }}"
+          if [ "$MODE" = "full" ]; then
+            echo "comp=FullVideo" >> "$GITHUB_OUTPUT"
+            echo "out=out/viral_chat_full.mp4" >> "$GITHUB_OUTPUT"
+            echo "artifact=chat-video-full" >> "$GITHUB_OUTPUT"
+          else
+            echo "comp=PreviewComp" >> "$GITHUB_OUTPUT"
+            echo "out=out/preview_25s.mp4" >> "$GITHUB_OUTPUT"
+            echo "artifact=chat-video-preview" >> "$GITHUB_OUTPUT"
+          fi
 
-      - name: Render 30s video
+      - name: Render video
         run: |
           mkdir -p out
-          npx remotion render src/index.ts TestComposition out/test_30s.mp4 \
+          npx remotion render src/index.ts "${{ steps.target.outputs.comp }}" "${{ steps.target.outputs.out }}" \
             --codec=h264 \
             --crf=18 \
             --pixel-format=yuv420p \
             --image-format=png \
+            --timeout=120000 \
             --overwrite
-          ls -lh out/test_30s.mp4
+          ls -lh "${{ steps.target.outputs.out }}"
 
       - name: Upload video artifact
         uses: actions/upload-artifact@v4
         with:
-          name: chat-video-test-30s
-          path: out/test_30s.mp4
+          name: ${{ steps.target.outputs.artifact }}
+          path: ${{ steps.target.outputs.out }}
           if-no-files-found: error
