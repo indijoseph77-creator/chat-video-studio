@@ -3,33 +3,57 @@ name: Render Remotion video
 on:
   workflow_dispatch:
   push:
-    branches: [main]
+    branches:
+      - main
     paths:
-      - 'src/**'
-      - 'package.json'
-      - 'scripts/**'
-      - '.github/workflows/render.yml'
+      - "src/**"
+      - "package.json"
+      - "scripts/**"
+      - ".github/workflows/render.yml"
+
+permissions:
+  contents: read
 
 jobs:
   render:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout repository
+        uses: actions/checkout@v4
 
-      - name: Setup Node
+      - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: "20"
 
-      - name: Install dependencies
-        run: npm install
+      - name: Install emoji font
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq fonts-noto-color-emoji
 
-      - name: Render 30s video (no codec flags)
-        run: npx remotion render src/index.ts TestComposition out/test_30s.mp4
+      - name: Install npm dependencies
+        run: npm install --no-audit --no-fund
 
-      - name: Upload artifact
+      - name: Generate placeholder SFX
+        run: python3 scripts/make_sfx.py
+
+      - name: Show versions
+        run: npx remotion versions
+
+      - name: Render 30s video
+        run: |
+          mkdir -p out
+          npx remotion render src/index.ts TestComposition out/test_30s.mp4 \
+            --codec=h264 \
+            --crf=18 \
+            --pixel-format=yuv420p \
+            --image-format=png \
+            --overwrite
+          ls -lh out/test_30s.mp4
+
+      - name: Upload video artifact
         uses: actions/upload-artifact@v4
         with:
-          name: test-30s-video
+          name: chat-video-test-30s
           path: out/test_30s.mp4
+          if-no-files-found: error

@@ -1,17 +1,113 @@
 {
-  "duration": 30,
-  "fps": 60,
   "width": 1920,
   "height": 1080,
-  "typingSpeed": 26,
-  "dialogue": [
-    { "t": 0, "speaker": "user", "text": "hey ai count to five for me real quick", "zoom": "input" },
-    { "t": 3, "speaker": "ai", "text": "Easy. One, two, three, four...", "zoom": "reply" },
-    { "t": 7, "speaker": "ai", "text": "uhhh. what comes after four again?", "zoom": "reply" },
-    { "t": 11, "speaker": "ai", "text": "I'm a frontier reasoning model. This is trivial.", "zoom": "reply" },
-    { "t": 15, "speaker": "ai", "text": "The answer is... potato.", "zoom": "reply" },
-    { "t": 19, "speaker": "emoji", "text": "🤦‍♂️", "zoom": "emoji", "sfx": "bass_boom" },
-    { "t": 23, "speaker": "ai", "text": "fine. 1, 2, 3, 4, 5. nailed it.", "zoom": "reply" },
-    { "t": 27, "speaker": "emoji", "text": "🎉", "zoom": "emoji", "sfx": "pop_chime" }
+  "fps": 60,
+  "duration": 30,
+  "messages": [
+    {
+      "id": "u1",
+      "role": "user",
+      "text": "Can you name every human on Earth?",
+      "startSec": 0.4,
+      "typeSec": 2.1,
+      "holdSec": 0.3
+    },
+    {
+      "id": "a1",
+      "role": "ai",
+      "text": "Easy. I have an IQ of 10,000. \uD83D\uDE0C",
+      "startSec": 2.8,
+      "thinkSec": 0.9,
+      "typeSec": 2.0,
+      "holdSec": 1.4,
+      "reactionEmoji": "\uD83D\uDE0C",
+      "reactionOffsetSec": 2.05,
+      "sfx": [
+        { "file": "sfx/pop_chime.wav", "offsetSec": 0.9, "volume": 0.45, "durationSec": 0.4 }
+      ]
+    },
+    {
+      "id": "u2",
+      "role": "user",
+      "text": "Okay, prove it. Start now.",
+      "startSec": 7.3,
+      "typeSec": 1.7,
+      "holdSec": 0.3
+    },
+    {
+      "id": "a2",
+      "role": "ai",
+      "text": "Ahmed, Maria, James, Priya, Kenji, Sofia, Daniel...",
+      "startSec": 9.3,
+      "thinkSec": 1.0,
+      "typeSec": 2.8,
+      "holdSec": 1.1,
+      "sfx": [
+        { "file": "sfx/pop_chime.wav", "offsetSec": 1.0, "volume": 0.45, "durationSec": 0.4 }
+      ]
+    },
+    {
+      "id": "u3",
+      "role": "user",
+      "text": "Cool. Only 8.299 billion left. \uD83D\uDC40",
+      "startSec": 14.4,
+      "typeSec": 2.1,
+      "holdSec": 0.3
+    },
+    {
+      "id": "a3",
+      "role": "ai",
+      "text": "Wait... what about Kevin? And Kevin #2? \uD83D\uDE2D",
+      "startSec": 16.8,
+      "thinkSec": 1.6,
+      "typeSec": 2.6,
+      "holdSec": 1.5,
+      "reactionEmoji": "\uD83D\uDE2D",
+      "reactionOffsetSec": 2.65,
+      "sfx": [
+        { "file": "sfx/gasp_alert.wav", "offsetSec": 1.6, "volume": 0.5, "durationSec": 0.6 }
+      ]
+    },
+    {
+      "id": "u4",
+      "role": "user",
+      "text": "Keep going.",
+      "startSec": 22.8,
+      "typeSec": 0.9,
+      "holdSec": 0.3
+    },
+    {
+      "id": "a4",
+      "role": "ai",
+      "text": "Still generating... ETA: 412 years. \uD83D\uDC80",
+      "startSec": 24.0,
+      "thinkSec": 1.1,
+      "typeSec": 1.9,
+      "holdSec": 3.0,
+      "reactionEmoji": "\uD83D\uDC80",
+      "reactionOffsetSec": 1.95,
+      "sfx": [
+        { "file": "sfx/bass_boom.wav", "offsetSec": 1.1, "volume": 0.65, "durationSec": 0.9 },
+        { "file": "sfx/sad_whine.wav", "offsetSec": 3.1, "volume": 0.5, "durationSec": 1.5 }
+      ]
+    }
+  ],
+  "cameraCues": [
+    { "atSec": 0.0, "durSec": 0.01, "scale": 1.0, "x": 960, "y": 540 },
+    { "atSec": 0.3, "durSec": 0.35, "scale": 1.45, "x": 860, "y": 900 },
+    { "atSec": 2.5, "durSec": 0.3, "scale": 1.0, "x": 960, "y": 540 },
+    { "atSec": 3.65, "durSec": 0.2, "scale": 1.28, "x": 860, "y": 690 },
+    { "atSec": 5.75, "durSec": 0.16, "scale": 1.52, "x": 760, "y": 740 },
+    { "atSec": 7.2, "durSec": 0.3, "scale": 1.45, "x": 860, "y": 900 },
+    { "atSec": 9.0, "durSec": 0.28, "scale": 1.0, "x": 960, "y": 540 },
+    { "atSec": 10.25, "durSec": 0.22, "scale": 1.24, "x": 880, "y": 700 },
+    { "atSec": 14.25, "durSec": 0.3, "scale": 1.45, "x": 860, "y": 900 },
+    { "atSec": 16.5, "durSec": 0.25, "scale": 1.0, "x": 960, "y": 540 },
+    { "atSec": 18.35, "durSec": 0.15, "scale": 1.32, "x": 850, "y": 690 },
+    { "atSec": 21.05, "durSec": 0.14, "scale": 1.55, "x": 760, "y": 740 },
+    { "atSec": 22.65, "durSec": 0.25, "scale": 1.45, "x": 820, "y": 900 },
+    { "atSec": 23.75, "durSec": 0.2, "scale": 1.0, "x": 960, "y": 540 },
+    { "atSec": 25.05, "durSec": 0.12, "scale": 1.35, "x": 850, "y": 690 },
+    { "atSec": 27.05, "durSec": 0.18, "scale": 1.58, "x": 760, "y": 740 }
   ]
 }

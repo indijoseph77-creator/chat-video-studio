@@ -1,129 +1,98 @@
-"""Generate placeholder SFX WAV files using only the Python stdlib.
-
-Each sound is synthesized from math (no pip installs). Intended as a
-placeholder until real recorded SFX are dropped into public/sfx/.
-"""
-
 import math
 import os
+import random
+import struct
 import wave
-from array import array
 
-SAMPLE_RATE = 44100
-OUT_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "public", "sfx")
-
-SOUNDS = {
-    "type_click": 0.10,
-    "pop_chime": 0.45,
-    "gasp_alert": 0.55,
-    "bass_boom": 0.60,
-    "sad_whine": 0.70,
-}
+OUT_DIR = "public/sfx"
+SR = 44100
 
 
-def _write_wav(name, samples):
-    path = os.path.join(OUT_DIR, f"{name}.wav")
-    if os.path.exists(path):
-        return  # skip existing so real SFX are never overwritten
-    pcm = array("h")
-    for s in samples:
-        pcm.append(int(max(-1.0, min(1.0, s)) * 32767))
-    with wave.open(path, "wb") as w:
-        w.setnchannels(1)
-        w.setsampwidth(2)
-        w.setframerate(SAMPLE_RATE)
-        w.writeframes(pcm.tobytes())
-    print(f"wrote {path}")
+def write_wav(name, samples):
+    path = os.path.join(OUT_DIR, name)
+    if os.path.exists(path) and os.path.getsize(path) > 100:
+        print(f"SKIP {path}")
+        return
+    pcm = [int(max(-1.0, min(1.0, s)) * 32767.0) for s in samples]
+    with wave.open(path, "wb") as wf:
+        wf.setnchannels(1)
+        wf.setsampwidth(2)
+        wf.setframerate(SR)
+        wf.writeframes(struct.pack("<" + "h" * len(pcm), *pcm))
+    print(f"OK {path} ({len(pcm)} samples)")
 
 
-def _env(length, attack=0.01, decay=0.05):
-    """Simple AD envelope (sustain=0)."""
-    a = int(attack * SAMPLE_RATE)
-    d = int(decay * SAMPLE_RATE)
-    env = []
-    for i in range(length):
-        if i < a:
-            env.append(i / a)
-        elif i < a + d:
-            env.append(1.0 - (i - a) / d)
-        else:
-            env.append(0.0)
-    return env
+def make_type_click():
+    rng = random.Random(42)
+    n = int(SR * 0.045)
+    out = []
+    for i in range(n):
+        t = i / SR
+        click = math.sin(2.0 * math.pi * 2400.0 * t) * math.exp(-180.0 * t)
+        thump = math.sin(2.0 * math.pi * 190.0 * t) * math.exp(-110.0 * t)
+        noise = rng.uniform(-1.0, 1.0) * math.exp(-140.0 * t)
+        out.append(0.38 * click + 0.32 * thump + 0.35 * noise)
+    return out
 
 
-def type_click():
-    length = int(0.10 * SAMPLE_RATE)
-    samples = []
-    for i in range(length):
-        t = i / SAMPLE_RATE
-        noise = (i * 2654435761 % 2 - 1)  # pseudo noise in {-1, 1}
-        tone = math.sin(2 * math.pi * 1200 * t)
-        s = 0.35 * noise + 0.15 * tone
-        samples.append(s * _env([0], 0.002, 0.06)[i] if i < len(_env([0], 0.002, 0.06)) else s * 0.01)
-    return samples
+def make_pop_chime():
+    n = int(SR * 0.28)
+    out = []
+    for i in range(n):
+        t = i / SR
+        env = min(1.0, t / 0.01) * math.exp(-10.0 * t)
+        s = 0.65 * math.sin(2.0 * math.pi * 784.0 * t) + 0.35 * math.sin(2.0 * math.pi * 1176.0 * t)
+        out.append(0.75 * s * env)
+    return out
 
 
-def pop_chime():
-    length = int(0.45 * SAMPLE_RATE)
-    samples = []
-    env = _env(length, 0.005, 0.4)
-    for i in range(length):
-        t = i / SAMPLE_RATE
-        s = 0.5 * math.sin(2 * math.pi * 880 * t) + 0.5 * math.sin(2 * math.pi * 1320 * t)
-        samples.append(s * env[i])
-    return samples
+def make_gasp_alert():
+    n = int(SR * 0.38)
+    out = []
+    phase = 0.0
+    for i in range(n):
+        t = i / SR
+        freq = 320.0 + 1150.0 * ((t / 0.38) ** 1.4)
+        phase += 2.0 * math.pi * freq / SR
+        env = min(1.0, t / 0.025) * math.exp(-3.4 * t)
+        out.append(0.75 * math.sin(phase) * env)
+    return out
 
 
-def gasp_alert():
-    length = int(0.55 * SAMPLE_RATE)
-    samples = []
-    env = _env(length, 0.02, 0.5)
-    for i in range(length):
-        t = i / SAMPLE_RATE
-        freq = 300 + 900 * (i / length)
-        s = math.sin(2 * math.pi * freq * t)
-        samples.append(s * env[i])
-    return samples
+def make_bass_boom():
+    n = int(SR * 0.72)
+    out = []
+    phase = 0.0
+    for i in range(n):
+        t = i / SR
+        freq = 36.0 + 88.0 * math.exp(-9.0 * t)
+        phase += 2.0 * math.pi * freq / SR
+        env = min(1.0, t / 0.008) * math.exp(-3.6 * t)
+        out.append(math.tanh(2.1 * math.sin(phase) * env) * 0.9)
+    return out
 
 
-def bass_boom():
-    length = int(0.60 * SAMPLE_RATE)
-    samples = []
-    env = _env(length, 0.01, 0.55)
-    for i in range(length):
-        t = i / SAMPLE_RATE
-        freq = 90 * (1 - 0.6 * (i / length))
-        s = math.sin(2 * math.pi * freq * t)
-        samples.append(0.9 * s * env[i])
-    return samples
-
-
-def sad_whine():
-    length = int(0.70 * SAMPLE_RATE)
-    samples = []
-    env = _env(length, 0.05, 0.6)
-    for i in range(length):
-        t = i / SAMPLE_RATE
-        freq = 180 * (1 - 0.5 * (i / length))
-        s = math.sin(2 * math.pi * freq * t) + 0.5 * math.sin(2 * math.pi * freq * 2 * t)
-        samples.append(0.5 * s * env[i])
-    return samples
-
-
-GENERATORS = {
-    "type_click": type_click,
-    "pop_chime": pop_chime,
-    "gasp_alert": gasp_alert,
-    "bass_boom": bass_boom,
-    "sad_whine": sad_whine,
-}
+def make_sad_whine():
+    n = int(SR * 1.25)
+    out = []
+    phase = 0.0
+    for i in range(n):
+        t = i / SR
+        vibrato = 1.0 + 0.025 * math.sin(2.0 * math.pi * 6.0 * t)
+        freq = 440.0 * math.exp(-0.92 * t) * vibrato
+        phase += 2.0 * math.pi * freq / SR
+        env = min(1.0, t / 0.04) * math.exp(-1.45 * t)
+        out.append(0.65 * (0.75 * math.sin(phase) + 0.25 * math.sin(2.0 * phase)) * env)
+    return out
 
 
 def main():
     os.makedirs(OUT_DIR, exist_ok=True)
-    for name, duration in SOUNDS.items():
-        samples = GENERATORS[name]()
-        _write_wav(name, samples)
+    write_wav("type_click.wav", make_type_click())
+    write_wav("pop_chime.wav", make_pop_chime())
+    write_wav("gasp_alert.wav", make_gasp_alert())
+    write_wav("bass_boom.wav", make_bass_boom())
+    write_wav("sad_whine.wav", make_sad_whine())
 
 
 if __name__ == "__main__":

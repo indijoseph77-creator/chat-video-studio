@@ -1,4 +1,4 @@
 import { Config } from "@remotion/cli/config";
 
-Config.setVideoImageFormat("jpeg");
-Config.setPublicDir("./public");
+Config.setVideoImageFormat("png");
+Config.setOverwriteOutput(true);
