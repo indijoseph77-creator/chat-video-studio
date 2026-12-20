@@ -27,8 +27,8 @@ jobs:
 
       - name: Install Linux deps for headless Chrome & Noto Color Emoji
         run: |
-          sudo apt-get update -qq
-          sudo apt-get install -y -qq \
+          sudo apt-get update -y
+          sudo apt-get install -y --fix-missing \
             fonts-noto-color-emoji \
             libnss3 \
             libatk1.0-0 \
