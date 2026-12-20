@@ -25,27 +25,6 @@ jobs:
       - name: Install dependencies
         run: npm install
 
-      - name: Install Linux deps for headless Chrome & Noto Color Emoji
-        run: |
-          sudo apt-get update -y
-          sudo apt-get install -y --fix-missing \
-            fonts-noto-color-emoji \
-            libnss3 \
-            libatk1.0-0 \
-            libatk-bridge2.0-0 \
-            libcups2 \
-            libx11-xcb1 \
-            libxcomposite1 \
-            libxdamage1 \
-            libxshmfence1 \
-            libxss1 \
-            libxtst6 \
-            libgbm1 \
-            libasound2
-
-      - name: Generate placeholder SFX (missing only)
-        run: python3 scripts/make_sfx.py
-
       - name: Render 30s video
         run: npx remotion render src/index.ts TestComposition out/test_30s.mp4 --codec=h264 --crf=18
 
