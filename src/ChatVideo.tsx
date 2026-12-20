@@ -95,7 +95,7 @@ export const ChatVideo = () => {
       )}
 
       {/* Chat area */}
-      <div style={{ position: "absolute", top: 120, left: 0, right: 0, bottom: 260, display: "flex", flexDirection: "column", gap: 18, padding: 0 80 }}>
+      <div style={{ position: "absolute", top: 120, left: 0, right: 0, bottom: 260, display: "flex", flexDirection: "column", gap: 18, padding: "0 80" }}>
         {active.speaker === "ai" && !thinking && typed === 0 ? (
           <div style={{ alignSelf: "flex-start" }}>
             <div style={{ display: "flex", gap: 6, alignItems: "center" }}>
