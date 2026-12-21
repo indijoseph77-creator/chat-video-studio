@@ -58,245 +58,172 @@ def decode_mono(path):
 def detect_sfx(msg):
     if msg.get("sfx"):
         return msg["sfx"]
-    txt = msg.get("text", "")
-    for ch in reversed(txt):
+    for ch in reversed(msg.get("text", "")):
         if ch in EMOJI_SFX:
             return EMOJI_SFX[ch]
     return "smug_pop"
 
 
-def synth_type_click(seed=1, pitch=1.0):
-    rng = random.Random(seed)
-    n = int(SR * 0.036)
+# Clean soft tactile phone/wood tap (NO harsh static buzz!)
+def synth_soft_tap(pitch=1.0):
+    n = int(SR * 0.032)
     out = []
-    lp = 0.0
-    hp_prev = 0.0
     for i in range(n):
         t = i / SR
-        nz = rng.uniform(-1.0, 1.0)
-        # crisp keycap snap transient (high-passed noise burst)
-        hp = nz - hp_prev
-        hp_prev = 0.55 * hp_prev + 0.45 * nz
-        snap = hp * math.exp(-320.0 * t) * 0.62
-        # subtle tactile switch thock
-        f = (340.0 * pitch) * math.exp(-45.0 * t) + 120.0 * pitch
-        thock = math.sin(2.0 * math.pi * f * t) * math.exp(-190.0 * t) * 0.36
-        # metallic spring ping hint
-        lp = lp + 0.38 * (nz - lp)
-        click = math.sin(2.0 * math.pi * (3400.0 * pitch) * t) * math.exp(-420.0 * t) * 0.25
-        out.append(math.tanh((snap + thock + click + lp * math.exp(-260.0 * t) * 0.14) * 1.4))
+        f = (210.0 * pitch) * math.exp(-55.0 * t) + (110.0 * pitch)
+        env = min(1.0, t / 0.002) * math.exp(-155.0 * t)
+        s = math.sin(2.0 * math.pi * f * t) + 0.18 * math.sin(2.0 * math.pi * 680.0 * pitch * t) * math.exp(-260.0 * t)
+        out.append(s * env * 0.55)
     return out
 
 
-def synth_whoosh():
-    rng = random.Random(31)
-    n = int(SR * 0.23)
-    out = []
-    bp1 = 0.0
-    bp2 = 0.0
-    for i in range(n):
-        t = i / SR
-        u = t / 0.23
-        env = (math.sin(math.pi * u) ** 1.35) * 0.95
-        cutoff = 0.07 + 0.48 * math.sin(math.pi * u)
-        x = rng.uniform(-1.0, 1.0)
-        bp1 += cutoff * (x - bp1)
-        bp2 += (cutoff * 0.45) * (bp1 - bp2)
-        out.append(math.tanh((bp1 - bp2) * 2.8) * env * 0.72)
-    return out
-
-
+# Clean warm crystal chime (gentle notification bell)
 def synth_reply_chime():
-    n = int(SR * 0.46)
-    notes = [(0.0, 1479.98), (0.032, 1864.66), (0.064, 2217.46)]  # bright F# major sparkle
+    n = int(SR * 0.42)
+    notes = [(0.0, 1046.50), (0.045, 1318.51)]  # C6 -> E6 soft warm bell
     out = [0.0] * n
     for onset, freq in notes:
         s0 = int(onset * SR)
         for i in range(s0, n):
             t = (i - s0) / SR
-            env = min(1.0, t / 0.004) * math.exp(-7.8 * t)
-            bell = (
-                0.62 * math.sin(2 * math.pi * freq * t)
-                + 0.25 * math.sin(2 * math.pi * freq * 2.0 * t) * math.exp(-12.0 * t)
-                + 0.13 * math.sin(2 * math.pi * freq * 3.01 * t) * math.exp(-18.0 * t)
-            )
-            out[i] += bell * env * 0.34
+            env = min(1.0, t / 0.006) * math.exp(-9.0 * t)
+            bell = math.sin(2 * math.pi * freq * t) * 0.72 + math.sin(2 * math.pi * freq * 2.0 * t) * math.exp(-16.0 * t) * 0.14
+            out[i] += bell * env * 0.30
     return out
 
 
+# Clean soft marimba pop (replaces annoying squeaky chirp!)
 def synth_smug_pop():
-    n = int(SR * 0.22)
+    n = int(SR * 0.18)
     out = []
-    ph = 0.0
     for i in range(n):
         t = i / SR
-        f = 310.0 + 490.0 * (1.0 - math.exp(-26.0 * t))
-        ph += 2 * math.pi * f / SR
-        env = min(1.0, t / 0.006) * math.exp(-15.5 * t)
-        s = math.sin(ph) + 0.28 * math.sin(2.0 * ph)
-        out.append(math.tanh(s * 1.35) * env * 0.72)
+        env = min(1.0, t / 0.004) * math.exp(-22.0 * t)
+        s = math.sin(2 * math.pi * 523.25 * t) * 0.8 + math.sin(2 * math.pi * 1046.5 * t) * math.exp(-38.0 * t) * 0.2
+        out.append(s * env * 0.52)
     return out
 
 
+# Clean warm chord blip (replaces shrill dial-up screech!)
 def synth_cool_flex():
-    n = int(SR * 0.40)
-    out = []
-    ph1 = 0.0
-    ph2 = 0.0
-    for i in range(n):
-        t = i / SR
-        f1 = 260.0 + 780.0 * ((t / 0.40) ** 0.85)
-        ph1 += 2 * math.pi * f1 / SR
-        ph2 += 2 * math.pi * (f1 * 1.498) / SR
-        env = min(1.0, t / 0.015) * math.exp(-4.6 * t)
-        saw = (math.sin(ph1) + 0.42 * math.sin(2 * ph1) + 0.22 * math.sin(3 * ph1))
-        out.append(math.tanh((saw * 0.55 + math.sin(ph2) * 0.38) * 1.2) * env * 0.55)
+    n = int(SR * 0.36)
+    freqs = (392.00, 493.88, 587.33)  # G major warm pluck
+    out = [0.0] * n
+    for idx, f in enumerate(freqs):
+        s0 = int(idx * 0.03 * SR)
+        for i in range(s0, n):
+            t = (i - s0) / SR
+            env = min(1.0, t / 0.006) * math.exp(-7.5 * t)
+            out[i] += math.sin(2 * math.pi * f * t) * env * 0.28
     return out
 
 
+# Clean light playful wooden arpeggio
 def synth_laugh_bounce():
-    n = int(SR * 0.50)
-    out = [0.0] * n
-    chirps = [(0.0, 540.0), (0.12, 620.0), (0.24, 580.0), (0.35, 670.0)]
-    for onset, base in chirps:
-        s0 = int(onset * SR)
-        ln = int(0.11 * SR)
-        ph = 0.0
-        for k in range(ln):
-            if s0 + k >= n:
-                break
-            t = k / SR
-            f = base * (1.0 + 0.45 * math.sin(math.pi * (t / 0.11)))
-            ph += 2 * math.pi * f / SR
-            env = math.sin(math.pi * (t / 0.11)) ** 0.8
-            out[s0 + k] += (math.sin(ph) + 0.4 * math.sin(2 * ph)) * env * 0.46
-    return out
-
-
-def synth_gasp_shock():
-    rng = random.Random(77)
+    notes = [(0.0, 587.33), (0.075, 659.25), (0.15, 783.99)]
     n = int(SR * 0.34)
-    out = []
-    ph_sc = 0.0
-    bp = 0.0
-    for i in range(n):
-        t = i / SR
-        u = t / 0.34
-        # record-scratch/shock stab + breathy gasp sweep
-        f_sc = 1150.0 * math.exp(-7.5 * t) + 190.0 + 180.0 * math.sin(2 * math.pi * 24.0 * t)
-        ph_sc += 2 * math.pi * f_sc / SR
-        scratch = math.tanh(2.2 * math.sin(ph_sc)) * math.exp(-11.0 * t) * 0.48
-        # tense air inhale
-        nz = rng.uniform(-1.0, 1.0)
-        bp += (0.16 + 0.32 * u) * (nz - bp)
-        inhale = (nz - bp) * (math.sin(math.pi * u) ** 1.1) * 0.34
-        # dissonant shock chime
-        chord = (math.sin(2 * math.pi * 587.3 * t) + math.sin(2 * math.pi * 622.25 * t)) * math.exp(-7.5 * t) * 0.25
-        out.append(math.tanh((scratch + inhale + chord) * 1.45) * 0.78)
-    return out
-
-
-def synth_angry_hit():
-    rng = random.Random(55)
-    n = int(SR * 0.38)
-    out = []
-    ph = 0.0
-    for i in range(n):
-        t = i / SR
-        f = 185.0 * math.exp(-11.0 * t) + 62.0
-        ph += 2 * math.pi * f / SR
-        punch = math.sin(ph) * math.exp(-7.5 * t)
-        nz = rng.uniform(-1.0, 1.0) * math.exp(-24.0 * t) * 0.55
-        brass = (math.sin(2 * math.pi * 155.56 * t) + 0.65 * math.sin(2 * math.pi * 311.13 * t)) * math.exp(-5.8 * t) * 0.38
-        out.append(math.tanh((punch * 1.3 + nz + brass) * 2.2) * 0.85)
-    return out
-
-
-def synth_bass_boom():
-    rng = random.Random(13)
-    n = int(SR * 1.05)
-    out = []
-    ph = 0.0
-    for i in range(n):
-        t = i / SR
-        f = 34.0 + 128.0 * math.exp(-10.5 * t)
-        ph += 2 * math.pi * f / SR
-        sub = math.sin(ph)
-        harm = 0.35 * math.sin(2.0 * ph) * math.exp(-5.0 * t)
-        thwack = rng.uniform(-1.0, 1.0) * math.exp(-95.0 * t) * 0.42
-        env = min(1.0, t / 0.004) * math.exp(-2.55 * t)
-        out.append(math.tanh((sub + harm) * env * 3.4 + thwack) * 0.94)
-    return out
-
-
-def synth_cry_fail():
-    # Classic comedic descending sad-horn "wah-wah-wah-waaaah"
-    notes = [
-        (0.00, 0.24, 392.00, 381.0),
-        (0.26, 0.24, 369.99, 358.0),
-        (0.52, 0.24, 349.23, 338.0),
-        (0.78, 0.62, 329.63, 286.0),
-    ]
-    n = int(SR * 1.44)
     out = [0.0] * n
-    for onset, dur, f0, f1 in notes:
+    for onset, f in notes:
+        s0 = int(onset * SR)
+        for i in range(s0, n):
+            t = (i - s0) / SR
+            env = min(1.0, t / 0.004) * math.exp(-16.0 * t)
+            out[i] += math.sin(2 * math.pi * f * t) * env * 0.40
+    return out
+
+
+# Clean tense minor bell ping
+def synth_gasp_shock():
+    n = int(SR * 0.42)
+    out = []
+    for i in range(n):
+        t = i / SR
+        env = min(1.0, t / 0.005) * math.exp(-6.5 * t)
+        s = (math.sin(2 * math.pi * 440.0 * t) + math.sin(2 * math.pi * 466.16 * t)) * 0.5
+        out.append(s * env * 0.48)
+    return out
+
+
+# Clean tight muted tom/wood hit (NO static fart!)
+def synth_angry_hit():
+    n = int(SR * 0.24)
+    out = []
+    ph = 0.0
+    for i in range(n):
+        t = i / SR
+        f = 135.0 * math.exp(-18.0 * t) + 58.0
+        ph += 2 * math.pi * f / SR
+        env = min(1.0, t / 0.003) * math.exp(-12.0 * t)
+        out.append(math.tanh(1.6 * math.sin(ph) * env) * 0.72)
+    return out
+
+
+# Smooth deep 808 sub thud
+def synth_bass_boom():
+    n = int(SR * 0.78)
+    out = []
+    ph = 0.0
+    for i in range(n):
+        t = i / SR
+        f = 42.0 + 78.0 * math.exp(-11.0 * t)
+        ph += 2 * math.pi * f / SR
+        env = min(1.0, t / 0.005) * math.exp(-3.6 * t)
+        out.append(math.tanh(1.4 * math.sin(ph) * env) * 0.85)
+    return out
+
+
+# Soft gentle 3-note descending sad chime
+def synth_cry_fail():
+    notes = [(0.0, 392.00, 0.22), (0.24, 369.99, 0.22), (0.48, 329.63, 0.55)]
+    n = int(SR * 1.1)
+    out = [0.0] * n
+    for onset, f, dur in notes:
         s0 = int(onset * SR)
         ln = int(dur * SR)
-        ph = 0.0
         for k in range(ln):
             if s0 + k >= n:
                 break
             t = k / SR
-            u = t / dur
-            vib = 1.0 + (0.028 * math.sin(2 * math.pi * 6.2 * t) if dur > 0.4 else 0.008 * math.sin(2 * math.pi * 5.0 * t))
-            f = (f0 + (f1 - f0) * (u ** 1.3)) * vib
-            ph += 2 * math.pi * f / SR
-            env = min(1.0, t / 0.02) * min(1.0, (dur - t) / 0.05)
-            horn = 0.62 * math.sin(ph) + 0.34 * math.sin(2 * ph) + 0.16 * math.sin(3 * ph)
-            out[s0 + k] += math.tanh(horn * 1.35) * env * 0.54
+            env = min(1.0, t / 0.015) * math.exp(-3.8 * (t / dur))
+            out[s0 + k] += (math.sin(2 * math.pi * f * t) + 0.16 * math.sin(4 * math.pi * f * t)) * env * 0.42
     return out
 
 
-def write_comedy_bgm(path):
-    # 125 BPM exact 4-bar loop: 16 beats * 0.48s = 7.68s (seamless loop!)
-    rng = random.Random(2026)
-    beat = 0.48
-    loop_dur = beat * 16
-    n = int(round(SR * loop_dur))
-    bass_seq = [130.81, 0, 155.56, 130.81, 174.61, 0, 155.56, 130.81,
-                146.83, 0, 174.61, 146.83, 196.00, 185.00, 174.61, 146.83]
-    mel_seq = [523.25, 0, 622.25, 0, 698.46, 739.99, 783.99, 0,
-               698.46, 0, 622.25, 0, 587.33, 523.25, 493.88, 0]
+# Soft warm Rhodes-style chill comedy groove (110 BPM, zero harsh hi-hat noise!)
+def write_chill_bgm(path):
+    spb = int(round(SR * 60.0 / 110.0))  # exact samples per beat
+    n = spb * 16  # seamless 4-bar loop
+    chords = [
+        (261.63, 329.63, 392.00, 493.88),  # Cmaj7
+        (220.00, 261.63, 329.63, 392.00),  # Am7
+        (174.61, 220.00, 261.63, 329.63),  # Fmaj7
+        (196.00, 246.94, 293.66, 329.63),  # G6
+    ]
     pcm = array.array("h", [0] * n)
     for i in range(n):
         t = i / SR
-        bi = int(t // beat) % 16
-        bt = t % beat
-        val = 0.0
+        beat_idx = (i // spb) % 16
+        bar = beat_idx // 4
+        bt = (i % spb) / SR
+        chord = chords[bar]
 
-        # Sneaky pizzicato bass pluck
-        bf = bass_seq[bi]
-        if bf > 0:
-            env = min(1.0, bt / 0.005) * math.exp(-9.5 * bt)
-            val += (math.sin(2 * math.pi * bf * t) + 0.35 * math.sin(4 * math.pi * bf * t)) * env * 0.25
+        # Warm electric piano chord swell every 2 beats
+        c_pos = ((i % (spb * 2)) / SR)
+        c_env = min(1.0, c_pos / 0.025) * math.exp(-1.9 * c_pos)
+        keys = sum(math.sin(2 * math.pi * f * t) for f in chord) * 0.085 * c_env
 
-        # Playful xylophone / marimba pluck
-        mf = mel_seq[bi]
-        if mf > 0:
-            env = min(1.0, bt / 0.004) * math.exp(-11.5 * bt)
-            val += (math.sin(2 * math.pi * mf * t) + 0.22 * math.sin(6 * math.pi * mf * t) * math.exp(-22 * bt)) * env * 0.16
+        # Gentle bouncy bass root note
+        b_env = min(1.0, bt / 0.01) * math.exp(-4.6 * bt)
+        bass = math.sin(2 * math.pi * (chord[0] * 0.5) * t) * (0.20 if beat_idx % 2 == 0 else 0.11) * b_env
 
-        # Crisp bouncy kick on even beats
-        if bi % 2 == 0:
-            kf = 54 + 105 * math.exp(-28 * bt)
-            val += math.sin(2 * math.pi * kf * bt) * math.exp(-18 * bt) * 0.24
+        # Soft rounded kick on beats 0 & 2
+        kick = 0.0
+        if beat_idx % 2 == 0 and bt < 0.25:
+            kf = 52.0 + 68.0 * math.exp(-26.0 * bt)
+            kick = math.sin(2 * math.pi * kf * bt) * math.exp(-15.0 * bt) * 0.22
 
-        # Tight off-beat closed hi-hat shimmer
-        ht = (t + beat * 0.5) % beat
-        if ht < 0.065:
-            val += rng.uniform(-1.0, 1.0) * math.exp(-65.0 * ht) * 0.065
-
-        pcm[i] = int(max(-0.95, min(0.95, val)) * 32767)
+        val = max(-0.95, min(0.95, keys + bass + kick))
+        pcm[i] = int(val * 32767)
 
     with wave.open(path, "wb") as wf:
         wf.setnchannels(1)
@@ -325,7 +252,6 @@ def main():
 
     cache = {}
     fallbacks = {
-        "whoosh": synth_whoosh,
         "reply_chime": synth_reply_chime,
         "smug_pop": synth_smug_pop,
         "cool_flex": synth_cool_flex,
@@ -352,38 +278,39 @@ def main():
     if real_type:
         print(f"REAL_SFX type_click <- {real_type}")
         type_vars = [decode_mono(real_type)]
+        tap_step = 2
+        tap_vol = (0.28, 0.36)
     else:
-        type_vars = [
-            synth_type_click(i + 1, p)
-            for i, p in enumerate([0.90, 0.96, 1.00, 1.04, 1.09, 0.93, 1.02, 0.98])
-        ]
+        type_vars = [synth_soft_tap(p) for p in (0.94, 1.00, 1.06, 0.97)]
+        tap_step = 3  # max ~6 soft taps/sec (zero buzz!)
+        tap_vol = (0.20, 0.28)
+
+    real_whoosh = find_asset("public/sfx", "whoosh")
+    whoosh_clip = decode_mono(real_whoosh) if real_whoosh else None
+    if real_whoosh:
+        print(f"REAL_SFX whoosh <- {real_whoosh}")
 
     rng = random.Random(2026)
-    whoosh = get_sfx("whoosh")
     chime = get_sfx("reply_chime")
 
     for m in data["messages"]:
         if m["role"] == "user":
             chars = max(1, len(m["text"]))
-            step = 2 if chars > 20 else 1
-            for i in range(0, chars, step):
-                t = m["startSec"] + (i / chars) * m["typeSec"] + rng.uniform(-0.007, 0.007)
-                add_clip(bus, rng.choice(type_vars), t, rng.uniform(0.32, 0.44))
-            add_clip(bus, whoosh, max(0.0, m["startSec"] - 0.14), 0.34)
+            for i in range(0, chars, tap_step):
+                t = m["startSec"] + (i / chars) * m["typeSec"]
+                add_clip(bus, rng.choice(type_vars), t, rng.uniform(*tap_vol))
         else:
-            think_s = m.get("thinkSec", 0.85)
+            think_s = m.get("thinkSec", 0.7)
             reply_start = m["startSec"] + think_s
             reply_end = reply_start + m["typeSec"]
             sfx_name = detect_sfx(m)
 
-            # Layer 1: fast transition whoosh into reply focus
-            add_clip(bus, whoosh, max(0.0, m["startSec"] - 0.04), 0.38)
-            # Layer 2: bright sparkle notification chime when AI starts replying
-            add_clip(bus, chime, reply_start, 0.56)
-            # Layer 3: emotion-matched SFX on emoji snap-zoom!
-            add_clip(bus, whoosh, max(0.0, reply_end - 0.07), 0.28)
-            vol = 0.88 if sfx_name in ("bass_boom", "angry_hit") else 0.72
-            add_clip(bus, get_sfx(sfx_name), reply_end - 0.03, vol)
+            if whoosh_clip and m.get("zoom") == "wide":
+                add_clip(bus, whoosh_clip, max(0.0, m["startSec"] - 0.04), 0.32)
+
+            add_clip(bus, chime, reply_start, 0.36)
+            vol = 0.62 if sfx_name in ("bass_boom", "angry_hit") else 0.42
+            add_clip(bus, get_sfx(sfx_name), reply_end - 0.02, vol)
 
     sfx_bus_path = "public/audio/_sfx_bus.wav"
     out_i16 = array.array("h", (int(max(-0.98, min(0.98, x)) * 32767) for x in bus[: int(dur * SR)]))
@@ -397,23 +324,21 @@ def main():
     auto_bgm = None
     if bgm_path:
         print(f"REAL_BGM <- {bgm_path}")
-        bgm_vol = "0.14"
+        bgm_vol = "0.18"
     else:
         auto_bgm = "public/audio/_auto_bgm.wav"
-        write_comedy_bgm(auto_bgm)
+        write_chill_bgm(auto_bgm)
         bgm_path = auto_bgm
-        print("AUTO_COMEDY_BGM 125BPM seamless 4-bar loop")
-        bgm_vol = "0.16"
+        print("CLEAN_CHILL_BGM 110BPM seamless 4-bar loop")
+        bgm_vol = "0.24"
 
     fade_out = max(0.0, dur - 2.2)
     master_path = "public/audio/master.wav"
     filt = (
-        f"[0:a]aresample={SR},aformat=channel_layouts=stereo,"
-        f"acompressor=threshold=-16dB:ratio=3:attack=5:release=90[s];"
+        f"[0:a]aresample={SR},aformat=channel_layouts=stereo[s];"
         f"[1:a]aresample={SR},aformat=channel_layouts=stereo,atrim=0:{dur:.2f},"
-        f"equalizer=f=1200:width_type=o:width=1.5:g=-4,"
         f"volume={bgm_vol},afade=t=in:st=0:d=0.9,afade=t=out:st={fade_out:.2f}:d=2.2[b];"
-        f"[s][b]amix=inputs=2:duration=first:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=11[out]"
+        f"[s][b]amix=inputs=2:duration=first:normalize=0,loudnorm=I=-15:TP=-1.5:LRA=11[out]"
     )
     subprocess.run(
         [
