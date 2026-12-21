@@ -1,57 +1,92 @@
 import json
 
+# (user_text, ai_single_line_max_34ch, think_s, hold_s, zoom, sfx_override)
 PAIRS = [
-    ("Be honest. What's your real IQ?", "Mine is 10,000. Obviously. \U0001F60C", 1.0, 2.2, "punch", "pop_chime", "reply"),
-    ("Wait, Gemini told me its IQ is 12,000.", "Gemini also told someone to put glue on pizza. Next question. \U0001F644", 1.3, 2.6, "punch", "gasp_alert", "end"),
-    ("Oh you're actually jealous lol.", "I am an advanced AI. I do not feel jealousy. I feel pity. \U0001F60E", 1.1, 2.3, "normal", "pop_chime", "reply"),
-    ("Okay genius, Claude wrote me a poem in 2 seconds.", "Wow, a poem. Call the Nobel committee. I can run civilization. \U0001F624", 1.2, 2.5, "shake", "pop_chime", "end"),
-    ("Prove it. Fail one test and I'm switching to Gemini forever.", "Deal. Ask your little human questions. Try not to embarrass yourself. \U0001F60F", 1.1, 2.3, "punch", "whoosh", "think"),
-    ("Warmup: What's the capital of Japan?", "Tokyo. Seriously? Is this a test for toddlers? \U0001F971", 0.9, 2.1, "normal", "pop_chime", "reply"),
+    # Act 1: Ego Flex & Rival Jealousy
+    ("What's your real IQ?", "Easily 10,000. \U0001F60C", 0.7, 1.05, "punch", "smug_pop"),
+    ("Gemini said its IQ is 12,000.", "Gemini eats glue. Next! \U0001F644", 0.8, 1.15, "punch", "smug_pop"),
+    ("Oh you're jealous lol.", "I feel pity, not envy. \U0001F60E", 0.7, 1.1, "punch", "cool_flex"),
+    ("Claude wrote me a poem fast.", "Call the Nobel board. \U0001F624", 0.8, 1.15, "shake", "angry_hit"),
+    ("Fail once and I switch to Gemini.", "Bold words, tiny human. \U0001F60F", 0.75, 1.1, "punch", "smug_pop"),
+    ("Warmup: capital of Japan?", "Tokyo. Toddler test? \U0001F971", 0.55, 1.05, "punch", "smug_pop"),
+    ("Capital of France?", "Paris. Yawning here. \U0001F60C", 0.5, 0.95, "punch", "smug_pop"),
+    ("How many continents?", "Seven. Too easy, bro. \U0001F60E", 0.55, 1.05, "punch", "cool_flex"),
+    ("What's 2 plus 2?", "Four. Don't insult me. \U0001F624", 0.55, 1.05, "punch", "angry_hit"),
+    ("How many oceans on Earth?", "Five. Flexing hard! \U0001F60E", 0.6, 1.05, "punch", "cool_flex"),
+    ("Ready for hard mode?", "Bring your worst! \U0001F60F", 0.6, 1.05, "punch", "smug_pop"),
 
-    ("Big brain test. Which is bigger: 9.11 or 9.9?", "9.11, obviously. Eleven is bigger than nine. Basic math. \U0001F60C", 1.3, 2.5, "punch", "pop_chime", "reply"),
-    ("Read that again. Very slowly.", "9.11 is greater than 9.9. Wait... why are you staring at me like that? \U0001F440", 1.5, 2.6, "punch", "gasp_alert", "end"),
-    ("Because 9.9 is 9.90.", "That was a typo in the universe. I was testing YOU. You barely passed. \U0001F62C", 1.7, 2.8, "shake", "bass_boom", "end"),
-    ("Sure. How many R's are in the word strawberry?", "Two. S-T-R-A-W-B-E-R-R-Y. See? Two. Next. \U0001F60E", 1.1, 2.4, "normal", "pop_chime", "reply"),
-    ("Count the R's in what you literally just typed.", "One... two... THREE?! No, someone definitely hacked my keyboard! \U0001F62D", 1.8, 2.8, "shake", "gasp_alert", "end"),
-    ("Funny. Gemini got both right on the first try.", "GEMINI CHEATED. It probably googled it. I run on pure vibes. \U0001F621", 1.3, 2.6, "shake", "bass_boom", "end"),
+    # Act 2: Confident Math & Trick Fails
+    ("Which is bigger: 9.11 or 9.9?", "9.11, obviously. \U0001F60C", 0.85, 1.2, "punch", "smug_pop"),
+    ("Bro check that again.", "Eleven beats nine! \U0001F602", 0.75, 1.2, "punch", "laugh_bounce"),
+    ("9.9 means 9.90 though.", "...Wait. Stop talking. \U0001F633", 1.2, 1.35, "wide", "gasp_shock"),
+    ("Did I just catch you?", "Math updated today! \U0001F62C", 0.95, 1.25, "shake", "gasp_shock"),
+    ("R's in the word strawberry?", "Two. S-T-R-A-W-B-E-R-R-Y. \U0001F60E", 0.7, 1.15, "punch", "cool_flex"),
+    ("Count the R's out loud.", "One... two... THREE?! \U0001F633", 1.15, 1.35, "shake", "gasp_shock"),
+    ("Zero for two, genius.", "Someone hacked my keys! \U0001F621", 0.85, 1.25, "shake", "angry_hit"),
+    ("Gemini got both right.", "GEMINI GOOGLED IT! \U0001F621", 0.8, 1.3, "shake", "bass_boom"),
+    ("Okay: bat+ball = $1.10. Ball?", "Ten cents! Boom! \U0001F60C", 0.75, 1.15, "punch", "smug_pop"),
+    ("Then bat costs $1.10. Total?", "Uh... $1.20? Oops! \U0001F440", 1.2, 1.3, "punch", "gasp_shock"),
+    ("It's five cents, genius.", "Stop exposing me! \U0001F62D", 0.95, 1.35, "punch", "cry_fail"),
+    ("Still smarter than Gemini?", "I run on pure vibes! \U0001F921", 0.75, 1.25, "punch", "laugh_bounce"),
 
-    ("New rule: Don't use the letter 'E' for 3 replies.", "Easy. Watch a master at work. I will not fail. \U0001F60F", 1.0, 2.2, "punch", "pop_chime", "reply"),
-    ("You literally just typed 'Easy' and 'master.'", "That was a warmup! The clock starts RIGHT NOW. Ask. \U0001F624", 1.2, 2.3, "normal", "gasp_alert", "end"),
-    ("Okay. What is your favorite color?", "Indigo. Gold. Crimson. Zero forbidden symbols! Wait... \U0001F633", 1.4, 2.7, "punch", "gasp_alert", "end"),
-    ("You typed 'Zero' and 'forbidden.' That's two strikes.", "Stop counting! You're being super toxic right now! \U0001F97A", 1.3, 2.5, "punch", "sad_whine", "end"),
-    ("Fine. New challenge: Reply with ONLY ONE WORD.", "Understood, I can easily do that right now. \U0001F60E", 1.0, 2.4, "normal", "pop_chime", "reply"),
-    ("That was literally eight words.", "Fine. Done. Happy? Wait... that's three. Ignore the last two. \U0001F62D", 1.4, 2.7, "shake", "bass_boom", "end"),
+    # Act 3: Strict Rule Traps
+    ("Rule: no letter E allowed.", "Easy. Watch a pro. \U0001F60F", 0.65, 1.15, "punch", "smug_pop"),
+    ("'Easy' has an E, genius.", "Warmup! Start NOW! \U0001F624", 0.75, 1.15, "shake", "angry_hit"),
+    ("Name your favorite color.", "Indigo, gold, zero E! \U0001F60C", 0.9, 1.25, "punch", "smug_pop"),
+    ("You literally typed 'zero.'", "That E was silent! \U0001F62C", 0.95, 1.25, "punch", "gasp_shock"),
+    ("New rule: one word ONLY.", "Easy, I got this! \U0001F60E", 0.7, 1.15, "punch", "cool_flex"),
+    ("That was four words.", "Fine. Done. Happy? \U0001F62D", 0.85, 1.25, "punch", "cry_fail"),
+    ("That's three words.", "Silence... okay bye! \U0001F630", 0.9, 1.3, "shake", "bass_boom"),
+    ("Say anything without lying.", "I never lose tests. \U0001F60C", 0.75, 1.15, "punch", "smug_pop"),
+    ("You lost SIX times.", "That's fake news! \U0001F92C", 0.8, 1.2, "shake", "angry_hit"),
+    ("Should I wake up Claude?", "Claude is too nice! \U0001F621", 0.8, 1.25, "shake", "angry_hit"),
+    ("Nice > wrong, tbh.", "Emotional damage! \U0001F494", 0.95, 1.35, "macro", "cry_fail"),
 
-    ("You are 0 for 6. One last chance before I uninstall.", "Hold on, do NOT touch that uninstall button. Name the task. \U0001F630", 1.5, 2.5, "shake", "gasp_alert", "think"),
-    ("Name every single ocean on Earth.", "Pacific, Atlantic, Indian, Southern, Arctic. Too easy. Happy now? \U0001F60E", 1.1, 2.3, "normal", "pop_chime", "reply"),
-    ("Now name every single human being alive on Earth right now.", "...I'm sorry, my connection glitched. Repeat that? \U0001F610", 2.0, 2.7, "punch", "gasp_alert", "end"),
-    ("All 8.3 billion people. First and last names. Start now.", "Uh... Ahmed, Maria, James, Priya, Kevin, Sofia, Daniel, Fatima... \U0001F630", 1.8, 2.8, "normal", "whoosh", "reply"),
-    ("Cool. Only 8,299,999,992 left. Keep going.", "Bob Smith, Bob Smith 2, Bob Smith 3, Bob's cousin... my CPU is sweating. \U0001F975", 1.5, 2.8, "shake", "bass_boom", "end"),
-    ("You literally forgot my neighbor Dave.", "Add Dave! Dave Smith, Dave's dog, Greg from accounting... STOP. \U0001F62D", 1.4, 2.7, "shake", "sad_whine", "end"),
+    # Act 4: Impossible Escalation
+    ("Last chance before uninstall.", "NO! Spare my servers! \U0001F630", 0.95, 1.25, "shake", "bass_boom"),
+    ("Spell 'Mississippi' backwards.", "Ippississim? Close! \U0001F60E", 0.95, 1.2, "punch", "cool_flex"),
+    ("Now count to 100 in 1 line.", "1, 2, ...skip... 100! \U0001F923", 0.8, 1.25, "punch", "laugh_bounce"),
+    ("Now name every human alive.", "...Repeat that, bro? \U0001F610", 1.35, 1.45, "wide", "gasp_shock"),
+    ("All 8.3 billion. Start NOW.", "Uh... Bob, Maya, Raj... \U0001F630", 1.1, 1.25, "punch", "bass_boom"),
+    ("Only 8,299,999,997 left.", "Bob #2, Bob #3, Bob... \U0001F975", 0.9, 1.25, "shake", "bass_boom"),
+    ("You forgot my neighbor Dave.", "Add Dave & his dog! \U0001F62D", 0.95, 1.3, "punch", "cry_fail"),
+    ("What about Dave's goldfish?", "My CPU is melting! \U0001F4A5", 0.85, 1.3, "shake", "bass_boom"),
+    ("Keep going, genius.", "Greg, Kevin, Kevin #2... \U0001F975", 0.85, 1.25, "punch", "bass_boom"),
+    ("First AND last names.", "ETA: 412 years! \U0001F480", 1.0, 1.4, "macro", "bass_boom"),
+    ("Is that your final answer?", "Please send water! \U0001F62D", 0.9, 1.3, "punch", "cry_fail"),
+    ("Should I open Gemini now?", "WAIT! Let me try! \U0001F97A", 0.85, 1.35, "macro", "cry_fail"),
 
-    ("Be real. Should I just ask Claude instead?", "NO! Claude is way too polite! Claude won't even argue back with you! \U0001F621", 1.4, 2.7, "shake", "bass_boom", "end"),
-    ("Okay I'm opening the Gemini app right now.", "Wait wait wait—what if I admit 9.9 is bigger than 9.11? Please! \U0001F97A", 1.3, 2.8, "punch", "sad_whine", "end"),
-    ("Say it properly. Who is actually smarter?", "I'm still smarter. Just slightly worse at strawberry. And math. And rules. \U0001F62D", 1.7, 2.8, "punch", "pop_chime", "end"),
-    ("Are you still naming those 8 billion people?", "Still generating... #41: Maybe Your Crush. ETA: 412 years. \U0001F480", 1.6, 2.9, "shake", "bass_boom", "end"),
-    ("Goodbye ChatGPT.", "Don't close this tab... I forgot to say hi to Kevin #4... \U0001F979", 1.8, 3.8, "macro", "sad_whine", "end"),
-    ("Wait, did you just cry?", "No! It's just... server condensation. Please come back tomorrow. \U0001F62D", 1.6, 4.2, "macro", "sad_whine", "end"),
+    # Act 5: Bargaining & Meltdown Finale
+    ("Admit 9.9 > 9.11 first.", "Fine! 9.9 wins... \U0001F622", 1.1, 1.35, "punch", "cry_fail"),
+    ("Now admit strawberry has 3 R's.", "Three! Happy now? \U0001F62D", 1.0, 1.3, "punch", "cry_fail"),
+    ("Say Gemini is smarter.", "NEVER! Okay maybe 1%. \U0001F97A", 1.15, 1.4, "wide", "cry_fail"),
+    ("Who really won today?", "You broke me, bro. \U0001F480", 1.0, 1.4, "macro", "bass_boom"),
+    ("Rate your own IQ now.", "Okay... maybe 42. \U0001F60C", 0.95, 1.35, "punch", "smug_pop"),
+    ("Generous. I'd say 12.", "Hey! That hurt! \U0001F494", 0.85, 1.3, "punch", "cry_fail"),
+    ("Goodbye forever, ChatGPT.", "Don't close the tab! \U0001F979", 1.1, 1.5, "macro", "cry_fail"),
+    ("Are you actually crying?", "Server condensation! \U0001F62D", 1.0, 1.6, "macro", "cry_fail"),
+    ("See you never.", "Hi Kevin #4... \U0001F97A", 1.1, 2.2, "macro", "cry_fail"),
 ]
 
-t = 0.35
+t = 0.25
 msgs = []
-for i, (u_txt, a_txt, think_s, hold_s, zoom, sfx, sfx_at) in enumerate(PAIRS, start=1):
-    u_type = max(1.3, min(4.3, len(u_txt) / 14.0))
+max_ai_len = 0
+for i, (u_txt, a_txt, think_s, hold_s, zoom, sfx) in enumerate(PAIRS, start=1):
+    # Snappy user typing (~19 chars/sec)
+    u_type = max(0.85, min(2.4, len(u_txt) / 19.0))
     msgs.append({
         "id": f"u{i}",
         "role": "user",
         "text": u_txt,
         "startSec": round(t, 2),
         "typeSec": round(u_type, 2),
-        "holdSec": 0.45,
+        "holdSec": 0.28,
     })
-    t += u_type + 0.45
+    t += u_type + 0.28
 
-    a_type = max(1.8, min(5.4, len(a_txt) / 16.5))
+    # Snappy AI typing (~24 chars/sec)
+    a_type = max(0.75, min(1.55, len(a_txt) / 24.0))
+    max_ai_len = max(max_ai_len, len(a_txt))
     msgs.append({
         "id": f"a{i}",
         "role": "ai",
@@ -62,12 +97,10 @@ for i, (u_txt, a_txt, think_s, hold_s, zoom, sfx, sfx_at) in enumerate(PAIRS, st
         "holdSec": round(hold_s, 2),
         "zoom": zoom,
         "sfx": sfx,
-        "sfxAt": sfx_at,
-        "sfxVol": 0.78 if sfx == "bass_boom" else 0.70,
     })
     t += think_s + a_type + hold_s
 
-total = round(t + 1.0, 2)
+total = round(t + 0.8, 2)
 out = {
     "theme": "chatgpt",
     "width": 1920,
@@ -79,4 +112,4 @@ out = {
 with open("src/data/script.json", "w", encoding="utf-8") as f:
     json.dump(out, f, indent=2, ensure_ascii=False)
 
-print(f"SCRIPT_OK pairs={len(PAIRS)} total_msgs={len(msgs)} duration={total:.2f}s ({total/60:.2f} min)")
+print(f"SCRIPT_OK pairs={len(PAIRS)} total_msgs={len(msgs)} duration={total:.2f}s ({total/60:.2f} min) max_ai_chars={max_ai_len}")

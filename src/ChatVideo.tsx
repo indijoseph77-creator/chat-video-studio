@@ -19,10 +19,8 @@ type MessageItem = {
   thinkSec?: number;
   typeSec: number;
   holdSec: number;
-  zoom?: "normal" | "punch" | "macro" | "shake";
+  zoom?: "normal" | "punch" | "macro" | "shake" | "wide";
   sfx?: string;
-  sfxAt?: "think" | "reply" | "end";
-  sfxVol?: number;
 };
 
 type CamKey = {
@@ -40,9 +38,15 @@ type ShakeEvt = {
   amp: number;
 };
 
+type FadeEvt = {
+  at: number;
+  dur: number;
+  to: number;
+};
+
 const EMOJI_SPLIT =
   /(\p{Extended_Pictographic}(?:\uFE0F|\u200D\p{Extended_Pictographic}|[\u{1F3FB}-\u{1F3FF}])*)/gu;
-const EMOJI_TEST = /^\p{Extended_Pictographic}/u;
+const EMOJI_HAS = /\p{Extended_Pictographic}/u;
 
 function splitGraphemes(text: string): string[] {
   if (typeof Intl !== "undefined" && "Segmenter" in Intl) {
@@ -50,6 +54,27 @@ function splitGraphemes(text: string): string[] {
     return Array.from(seg.segment(text), (s: any) => s.segment);
   }
   return Array.from(text);
+}
+
+function estimateTextPx(text: string, fontSize: number): number {
+  const parts = text.split(EMOJI_SPLIT);
+  let w = 0;
+  for (let i = 0; i < parts.length; i++) {
+    const p = parts[i];
+    if (!p) continue;
+    if (i % 2 === 1 && EMOJI_HAS.test(p)) {
+      w += fontSize * 1.28 + 8;
+    } else {
+      for (const ch of p) {
+        if (ch === " ") w += fontSize * 0.27;
+        else if ("ilI.,:'!|".includes(ch)) w += fontSize * 0.26;
+        else if ("mwMW@".includes(ch)) w += fontSize * 0.78;
+        else if (ch >= "A" && ch <= "Z") w += fontSize * 0.62;
+        else w += fontSize * 0.50;
+      }
+    }
+  }
+  return w;
 }
 
 function renderRichText(
@@ -66,7 +91,7 @@ function renderRichText(
   }
   return parts.map((part, idx) => {
     if (!part) return null;
-    if (idx % 2 === 1 && EMOJI_TEST.test(part)) {
+    if (idx % 2 === 1 && EMOJI_HAS.test(part)) {
       const doBounce = Boolean(opts?.bounceEnd && idx === lastNonEmpty);
       const sc = doBounce ? opts?.bounceScale ?? 1 : 1;
       return (
@@ -76,14 +101,15 @@ function renderRichText(
             fontFamily: "'Noto Color Emoji'",
             fontWeight: 400,
             fontStyle: "normal",
-            fontSize: "1.14em",
+            fontSize: "1.18em",
             lineHeight: 1,
             display: "inline-block",
-            verticalAlign: "-0.12em",
+            verticalAlign: "-0.14em",
             transformOrigin: "center bottom",
             transform: `scale(${sc})`,
-            marginLeft: idx > 0 ? 3 : 0,
+            marginLeft: idx > 0 ? 5 : 0,
             marginRight: 2,
+            filter: "saturate(1.16) contrast(1.06)",
           }}
         >
           {part}
@@ -94,8 +120,11 @@ function renderRichText(
   });
 }
 
-const ActionIcons: React.FC<{ color: string }> = ({ color }) => {
-  const st: React.CSSProperties = { width: 28, height: 28, color };
+const ActionIcons: React.FC<{ color: string; opacity: number }> = ({
+  color,
+  opacity,
+}) => {
+  const st: React.CSSProperties = { width: 26, height: 26, color };
   return (
     <div
       style={{
@@ -103,6 +132,8 @@ const ActionIcons: React.FC<{ color: string }> = ({ color }) => {
         alignItems: "center",
         gap: 24,
         marginTop: 18,
+        height: 28,
+        opacity,
       }}
     >
       <svg style={st} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round">
@@ -135,95 +166,145 @@ const ActionIcons: React.FC<{ color: string }> = ({ color }) => {
   );
 };
 
-function buildCamera(messages: MessageItem[]) {
-  const keys: CamKey[] = [{ at: 0, dur: 0.01, scale: 1.66, x: 710, y: 952 }];
+// Feed layout constants (1920x1080)
+const FEED_BOTTOM = 290;
+const FEED_PAD_BOTTOM = 14;
+const ACTION_ROW_H = 46; // 18 marginTop + 28 height
+const AI_FONT_SIZE = 46;
+const AI_LINE_H = 62;
+const AI_LEFT_X = 414; // (1920 - 1180)/2 + 44
+const AI_TEXT_CENTER_Y = 1080 - FEED_BOTTOM - FEED_PAD_BOTTOM - ACTION_ROW_H - AI_LINE_H / 2;
+
+function buildTimeline(messages: MessageItem[]) {
+  const keys: CamKey[] = [{ at: 0, dur: 0.01, scale: 2.15, x: 760, y: 932 }];
   const shakes: ShakeEvt[] = [];
+  const compFades: FadeEvt[] = [{ at: 0, dur: 0.01, to: 1 }];
+  const focusFades: FadeEvt[] = [{ at: 0, dur: 0.01, to: 0 }];
 
   for (const m of messages) {
     if (m.role === "user") {
-      const charLen = splitGraphemes(m.text).length;
-      const startX = 680;
-      const endX = Math.min(1260, Math.max(760, 490 + charLen * 19.5));
+      const w = estimateTextPx(m.text, 36);
+      const startX = 760;
+      const endX = Math.min(1190, Math.max(820, 560 + w * 0.72));
+
+      compFades.push({ at: Math.max(0, m.startSec - 0.14), dur: 0.12, to: 1 });
+      focusFades.push({ at: Math.max(0, m.startSec - 0.14), dur: 0.12, to: 0 });
+
       keys.push({
-        at: Math.max(0, m.startSec - 0.14),
-        dur: 0.24,
-        scale: 1.66,
+        at: Math.max(0, m.startSec - 0.15),
+        dur: 0.16,
+        scale: 2.15,
         x: startX,
-        y: 952,
+        y: 932,
       });
       keys.push({
-        at: m.startSec + 0.08,
-        dur: Math.max(0.25, m.typeSec * 0.92),
-        scale: 1.68,
+        at: m.startSec + 0.05,
+        dur: Math.max(0.22, m.typeSec * 0.94),
+        scale: 2.2,
         x: endX,
-        y: 952,
+        y: 932,
         linear: true,
       });
     } else {
-      const thinkSec = m.thinkSec ?? 1.0;
+      const thinkSec = m.thinkSec ?? 0.85;
       const replyStart = m.startSec + thinkSec;
       const replyEnd = replyStart + m.typeSec;
-      const charLen = splitGraphemes(m.text).length;
-      const mode = m.zoom ?? "normal";
+      const mode = m.zoom ?? "punch";
+      const textW = estimateTextPx(m.text, AI_FONT_SIZE);
+      const centerX = Math.max(660, Math.min(1140, AI_LEFT_X + textW * 0.5));
+      const hasEmoji = EMOJI_HAS.test(m.text);
 
+      if (mode === "wide") {
+        // Dramatic zoom-out shock contrast (shows whole chat + composer)
+        compFades.push({ at: m.startSec, dur: 0.15, to: 1 });
+        focusFades.push({ at: m.startSec, dur: 0.15, to: 0 });
+        keys.push({
+          at: m.startSec,
+          dur: 0.16,
+          scale: 1.04,
+          x: 960,
+          y: 540,
+        });
+        keys.push({
+          at: replyEnd + 0.12,
+          dur: 0.18,
+          scale: 1.18,
+          x: 900,
+          y: 580,
+        });
+        continue;
+      }
+
+      // Single-focus AI reply: hide composer & dim older chat above
+      compFades.push({ at: m.startSec, dur: 0.12, to: 0 });
+      focusFades.push({ at: m.startSec, dur: 0.16, to: 1 });
+
+      // Stage 0: snappy cut onto pulsing thinking dot
       keys.push({
         at: m.startSec,
-        dur: 0.26,
-        scale: 1.18,
-        x: 960,
-        y: 660,
+        dur: 0.14,
+        scale: 1.85,
+        x: 680,
+        y: AI_TEXT_CENTER_Y + 6,
       });
 
-      const baseScale =
-        mode === "macro" ? 1.56 : mode === "shake" ? 1.48 : mode === "punch" ? 1.42 : 1.32;
-      const midX = Math.min(940, Math.max(690, 520 + Math.min(34, charLen) * 12));
-
+      // Stage 1: full single-line punchline framing
+      const s1Scale =
+        mode === "macro" ? 1.85 : textW > 760 ? 1.62 : textW > 540 ? 1.82 : 2.02;
       keys.push({
         at: replyStart,
-        dur: 0.16,
-        scale: baseScale,
-        x: midX,
-        y: 705,
+        dur: 0.11,
+        scale: s1Scale,
+        x: centerX,
+        y: AI_TEXT_CENTER_Y + 6,
       });
 
-      const hasEmoji = EMOJI_SPLIT.test(m.text);
-      EMOJI_SPLIT.lastIndex = 0;
-
-      if (hasEmoji || mode === "punch" || mode === "macro" || mode === "shake") {
-        const punchScale = Math.min(
-          1.82,
-          baseScale + (mode === "macro" ? 0.24 : 0.2)
+      // Stage 2: aggressive snap-zoom directly onto last word + emoji
+      if (hasEmoji) {
+        const emojiTargetX = Math.max(
+          640,
+          Math.min(1360, AI_LEFT_X + textW - 105)
         );
-        const punchX =
-          charLen < 36
-            ? Math.min(900, Math.max(640, 490 + charLen * 15))
-            : 910;
+        const s2Scale =
+          mode === "macro" ? 3.22 : mode === "shake" ? 2.95 : 2.86;
         keys.push({
           at: replyEnd - 0.03,
-          dur: 0.11,
-          scale: punchScale,
-          x: punchX,
-          y: 725,
+          dur: 0.09,
+          scale: s2Scale,
+          x: emojiTargetX,
+          y: AI_TEXT_CENTER_Y + 2,
         });
       }
 
-      if (mode === "shake") {
-        shakes.push({ at: replyEnd - 0.02, dur: 0.42, amp: 15 });
-      } else if (m.sfx === "bass_boom") {
+      if (mode === "shake" || m.sfx === "bass_boom" || m.sfx === "angry_hit") {
         shakes.push({
-          at: m.sfxAt === "think" ? m.startSec : m.sfxAt === "reply" ? replyStart : replyEnd,
-          dur: 0.36,
-          amp: 13,
+          at: replyEnd - 0.02,
+          dur: m.sfx === "bass_boom" ? 0.36 : 0.24,
+          amp: m.sfx === "bass_boom" ? 16 : 11,
         });
       }
     }
   }
 
-  return { keys, shakes };
+  return { keys, shakes, compFades, focusFades };
+}
+
+function evalFade(evts: FadeEvt[], tSec: number): number {
+  let v = evts[0]?.to ?? 1;
+  for (let i = 1; i < evts.length; i++) {
+    const e = evts[i];
+    if (tSec < e.at) break;
+    const p = interpolate(tSec, [e.at, e.at + Math.max(0.01, e.dur)], [0, 1], {
+      extrapolateLeft: "clamp",
+      extrapolateRight: "clamp",
+    });
+    v = v + (e.to - v) * p;
+  }
+  return v;
 }
 
 const MESSAGES = scriptData.messages as MessageItem[];
-const CAMERA = buildCamera(MESSAGES);
+const TL = buildTimeline(MESSAGES);
 
 export const ChatVideo: React.FC = () => {
   const frame = useCurrentFrame();
@@ -234,8 +315,8 @@ export const ChatVideo: React.FC = () => {
   const theme = THEMES[themeKey] || THEMES.chatgpt;
 
   let cam = { scale: 1.0, x: width / 2, y: height / 2 };
-  for (let i = 0; i < CAMERA.keys.length; i++) {
-    const c = CAMERA.keys[i];
+  for (let i = 0; i < TL.keys.length; i++) {
+    const c = TL.keys[i];
     if (tSec < c.at) break;
     const dur = Math.max(0.01, c.dur);
     const p = interpolate(tSec, [c.at, c.at + dur], [0, 1], {
@@ -252,17 +333,20 @@ export const ChatVideo: React.FC = () => {
 
   let sx = 0;
   let sy = 0;
-  for (const sh of CAMERA.shakes) {
+  for (const sh of TL.shakes) {
     if (tSec >= sh.at && tSec <= sh.at + sh.dur) {
       const k = 1 - (tSec - sh.at) / sh.dur;
-      const w = (tSec - sh.at) * 58;
+      const w = (tSec - sh.at) * 64;
       sx += Math.sin(w * 1.9) * sh.amp * k;
-      sy += Math.cos(w * 2.3) * sh.amp * k * 0.7;
+      sy += Math.cos(w * 2.4) * sh.amp * k * 0.72;
     }
   }
 
   const tx = -cam.scale * (cam.x - width / 2) + sx;
   const ty = -cam.scale * (cam.y - height / 2) + sy;
+
+  const composerOpacity = evalFade(TL.compFades, tSec);
+  const focusDim = evalFade(TL.focusFades, tSec);
 
   let activeInput = "";
   let isTyping = false;
@@ -277,8 +361,16 @@ export const ChatVideo: React.FC = () => {
     }
   }
 
-  const cursorOn = Math.floor(tSec * 2.8) % 2 === 0 || isTyping;
-  const pulse = 0.45 + 0.55 * (0.5 + 0.5 * Math.sin(tSec * 9.5));
+  const cursorOn = Math.floor(tSec * 3.0) % 2 === 0 || isTyping;
+  const pulse = 0.35 + 0.65 * (0.5 + 0.5 * Math.sin(tSec * 10.5));
+
+  // Find latest visible message index so old lines dim cleanly during single-focus AI zoom
+  let lastVisibleIdx = -1;
+  for (let i = 0; i < MESSAGES.length; i++) {
+    const m = MESSAGES[i];
+    const visAt = m.role === "user" ? m.startSec + m.typeSec : m.startSec;
+    if (tSec >= visAt) lastVisibleIdx = i;
+  }
 
   return (
     <AbsoluteFill
@@ -300,12 +392,12 @@ export const ChatVideo: React.FC = () => {
           transform: `translate(${tx}px, ${ty}px) scale(${cam.scale})`,
         }}
       >
-        {/* Chat Feed (no top bar, clean bottom anchor) */}
+        {/* Chat Feed */}
         <div
           style={{
             position: "absolute",
             top: 0,
-            bottom: 248,
+            bottom: FEED_BOTTOM,
             left: 0,
             right: 0,
             overflow: "hidden",
@@ -319,14 +411,17 @@ export const ChatVideo: React.FC = () => {
               width: "100%",
               maxWidth: 1180,
               margin: "0 auto",
-              padding: "0 44px 12px 44px",
+              padding: `0 44px ${FEED_PAD_BOTTOM}px 44px`,
               boxSizing: "border-box",
               display: "flex",
               flexDirection: "column",
-              gap: 34,
+              gap: 36,
             }}
           >
-            {MESSAGES.map((m) => {
+            {MESSAGES.map((m, idx) => {
+              const isLatest = idx === lastVisibleIdx;
+              const rowOpacity = isLatest ? 1 : 1 - focusDim * 0.94;
+
               if (m.role === "user") {
                 if (tSec < m.startSec + m.typeSec) return null;
                 return (
@@ -334,15 +429,16 @@ export const ChatVideo: React.FC = () => {
                     key={m.id}
                     style={{
                       alignSelf: "flex-end",
-                      maxWidth: "82%",
+                      maxWidth: "84%",
                       backgroundColor: theme.userBubbleBg,
                       color: theme.userText,
                       fontSize: 40,
-                      lineHeight: 1.35,
-                      padding: "20px 30px",
+                      lineHeight: 1.32,
+                      padding: "18px 28px",
                       borderRadius: theme.bubbleRadius,
                       boxSizing: "border-box",
                       wordBreak: "break-word",
+                      opacity: rowOpacity,
                     }}
                   >
                     {renderRichText(m.text)}
@@ -351,21 +447,32 @@ export const ChatVideo: React.FC = () => {
               }
 
               if (tSec < m.startSec) return null;
-              const thinkSec = m.thinkSec ?? 1.0;
+              const thinkSec = m.thinkSec ?? 0.85;
               const replyStart = m.startSec + thinkSec;
               const replyEnd = replyStart + Math.max(0.01, m.typeSec);
 
               if (tSec < replyStart) {
                 return (
-                  <div key={m.id} style={{ alignSelf: "flex-start", padding: "12px 4px" }}>
+                  <div
+                    key={m.id}
+                    style={{
+                      alignSelf: "flex-start",
+                      minHeight: AI_LINE_H + ACTION_ROW_H,
+                      display: "flex",
+                      alignItems: "flex-start",
+                      paddingTop: 18,
+                      boxSizing: "border-box",
+                      opacity: rowOpacity,
+                    }}
+                  >
                     <div
                       style={{
-                        width: 26,
-                        height: 26,
-                        borderRadius: 13,
+                        width: 24,
+                        height: 24,
+                        borderRadius: 12,
                         backgroundColor: theme.thinkingDot,
                         opacity: pulse,
-                        transform: `scale(${0.78 + 0.28 * pulse})`,
+                        transform: `scale(${0.75 + 0.3 * pulse})`,
                       }}
                     />
                   </div>
@@ -379,31 +486,40 @@ export const ChatVideo: React.FC = () => {
               const done = tSec >= replyEnd;
 
               const bounceScale = done
-                ? interpolate(tSec - replyEnd, [0, 0.1, 0.24], [0.65, 1.35, 1.0], {
+                ? interpolate(tSec - replyEnd, [0, 0.09, 0.22], [0.72, 1.34, 1.0], {
                     extrapolateLeft: "clamp",
                     extrapolateRight: "clamp",
                     easing: Easing.out(Easing.cubic),
                   })
                 : 1;
 
+              const iconsOpacity = done
+                ? interpolate(tSec - replyEnd, [0, 0.12], [0, 1], {
+                    extrapolateLeft: "clamp",
+                    extrapolateRight: "clamp",
+                  })
+                : 0;
+
               return (
                 <div
                   key={m.id}
                   style={{
                     alignSelf: "flex-start",
-                    maxWidth: "90%",
+                    maxWidth: "98%",
                     display: "flex",
                     flexDirection: "column",
                     alignItems: "flex-start",
+                    opacity: rowOpacity,
                   }}
                 >
                   <div
                     style={{
                       color: theme.aiText,
-                      fontSize: 44,
-                      lineHeight: 1.38,
-                      letterSpacing: "-0.01em",
-                      wordBreak: "break-word",
+                      fontSize: AI_FONT_SIZE,
+                      fontWeight: 500,
+                      lineHeight: `${AI_LINE_H}px`,
+                      letterSpacing: "-0.015em",
+                      whiteSpace: "nowrap",
                     }}
                   >
                     {renderRichText(shown, { bounceEnd: done, bounceScale })}
@@ -411,17 +527,18 @@ export const ChatVideo: React.FC = () => {
                       <span
                         style={{
                           display: "inline-block",
-                          width: 20,
-                          height: 20,
-                          borderRadius: 10,
+                          width: 11,
+                          height: 11,
+                          borderRadius: 6,
                           backgroundColor: theme.aiText,
-                          marginLeft: 10,
+                          opacity: 0.72,
+                          marginLeft: 8,
                           verticalAlign: "middle",
                         }}
                       />
                     )}
                   </div>
-                  {done && <ActionIcons color={theme.iconColor} />}
+                  <ActionIcons color={theme.iconColor} opacity={iconsOpacity} />
                 </div>
               );
             })}
@@ -435,13 +552,13 @@ export const ChatVideo: React.FC = () => {
             top: 0,
             left: 0,
             right: 0,
-            height: 290,
+            height: 220,
             background: `linear-gradient(to bottom, ${theme.bg} 18%, rgba(0,0,0,0) 100%)`,
             pointerEvents: "none",
           }}
         />
 
-        {/* Composer Area: disclaimer ABOVE pill (matches viral reference UI) */}
+        {/* Composer Area (auto-fades out during tight AI reply zoom) */}
         <div
           style={{
             position: "absolute",
@@ -455,6 +572,8 @@ export const ChatVideo: React.FC = () => {
             justifyContent: "flex-end",
             paddingBottom: 78,
             boxSizing: "border-box",
+            opacity: composerOpacity,
+            pointerEvents: "none",
           }}
         >
           <div

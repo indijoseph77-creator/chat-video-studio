@@ -3,637 +3,1052 @@
   "width": 1920,
   "height": 1080,
   "fps": 60,
-  "duration": 332.73,
+  "duration": 251.39,
   "messages": [
     {
       "id": "u1",
       "role": "user",
-      "text": "Be honest. What's your real IQ?",
-      "startSec": 0.35,
-      "typeSec": 2.21,
-      "holdSec": 0.45
+      "text": "What's your real IQ?",
+      "startSec": 0.25,
+      "typeSec": 1.05,
+      "holdSec": 0.28
     },
     {
       "id": "a1",
       "role": "ai",
-      "text": "Mine is 10,000. Obviously. 😌",
-      "startSec": 3.01,
-      "thinkSec": 1.0,
-      "typeSec": 1.8,
-      "holdSec": 2.2,
+      "text": "Easily 10,000. 😌",
+      "startSec": 1.58,
+      "thinkSec": 0.7,
+      "typeSec": 0.75,
+      "holdSec": 1.05,
       "zoom": "punch",
-      "sfx": "pop_chime",
-      "sfxAt": "reply",
-      "sfxVol": 0.7
+      "sfx": "smug_pop"
     },
     {
       "id": "u2",
       "role": "user",
-      "text": "Wait, Gemini told me its IQ is 12,000.",
-      "startSec": 8.01,
-      "typeSec": 2.71,
-      "holdSec": 0.45
+      "text": "Gemini said its IQ is 12,000.",
+      "startSec": 4.08,
+      "typeSec": 1.53,
+      "holdSec": 0.28
     },
     {
       "id": "a2",
       "role": "ai",
-      "text": "Gemini also told someone to put glue on pizza. Next question. 🙄",
-      "startSec": 11.18,
-      "thinkSec": 1.3,
-      "typeSec": 3.82,
-      "holdSec": 2.6,
+      "text": "Gemini eats glue. Next! 🙄",
+      "startSec": 5.89,
+      "thinkSec": 0.8,
+      "typeSec": 1.04,
+      "holdSec": 1.15,
       "zoom": "punch",
-      "sfx": "gasp_alert",
-      "sfxAt": "end",
-      "sfxVol": 0.7
+      "sfx": "smug_pop"
     },
     {
       "id": "u3",
       "role": "user",
-      "text": "Oh you're actually jealous lol.",
-      "startSec": 18.9,
-      "typeSec": 2.21,
-      "holdSec": 0.45
+      "text": "Oh you're jealous lol.",
+      "startSec": 8.88,
+      "typeSec": 1.16,
+      "holdSec": 0.28
     },
     {
       "id": "a3",
       "role": "ai",
-      "text": "I am an advanced AI. I do not feel jealousy. I feel pity. 😎",
-      "startSec": 21.56,
-      "thinkSec": 1.1,
-      "typeSec": 3.58,
-      "holdSec": 2.3,
-      "zoom": "normal",
-      "sfx": "pop_chime",
-      "sfxAt": "reply",
-      "sfxVol": 0.7
+      "text": "I feel pity, not envy. 😎",
+      "startSec": 10.32,
+      "thinkSec": 0.7,
+      "typeSec": 1.0,
+      "holdSec": 1.1,
+      "zoom": "punch",
+      "sfx": "cool_flex"
     },
     {
       "id": "u4",
       "role": "user",
-      "text": "Okay genius, Claude wrote me a poem in 2 seconds.",
-      "startSec": 28.54,
-      "typeSec": 3.5,
-      "holdSec": 0.45
+      "text": "Claude wrote me a poem fast.",
+      "startSec": 13.12,
+      "typeSec": 1.47,
+      "holdSec": 0.28
     },
     {
       "id": "a4",
       "role": "ai",
-      "text": "Wow, a poem. Call the Nobel committee. I can run civilization. 😤",
-      "startSec": 32.49,
-      "thinkSec": 1.2,
-      "typeSec": 3.88,
-      "holdSec": 2.5,
+      "text": "Call the Nobel board. 😤",
+      "startSec": 14.87,
+      "thinkSec": 0.8,
+      "typeSec": 0.96,
+      "holdSec": 1.15,
       "zoom": "shake",
-      "sfx": "pop_chime",
-      "sfxAt": "end",
-      "sfxVol": 0.7
+      "sfx": "angry_hit"
     },
     {
       "id": "u5",
       "role": "user",
-      "text": "Prove it. Fail one test and I'm switching to Gemini forever.",
-      "startSec": 40.07,
-      "typeSec": 4.29,
-      "holdSec": 0.45
+      "text": "Fail once and I switch to Gemini.",
+      "startSec": 17.78,
+      "typeSec": 1.74,
+      "holdSec": 0.28
     },
     {
       "id": "a5",
       "role": "ai",
-      "text": "Deal. Ask your little human questions. Try not to embarrass yourself. 😏",
-      "startSec": 44.8,
-      "thinkSec": 1.1,
-      "typeSec": 4.3,
-      "holdSec": 2.3,
+      "text": "Bold words, tiny human. 😏",
+      "startSec": 19.8,
+      "thinkSec": 0.75,
+      "typeSec": 1.04,
+      "holdSec": 1.1,
       "zoom": "punch",
-      "sfx": "whoosh",
-      "sfxAt": "think",
-      "sfxVol": 0.7
+      "sfx": "smug_pop"
     },
     {
       "id": "u6",
       "role": "user",
-      "text": "Warmup: What's the capital of Japan?",
-      "startSec": 52.5,
-      "typeSec": 2.57,
-      "holdSec": 0.45
+      "text": "Warmup: capital of Japan?",
+      "startSec": 22.69,
+      "typeSec": 1.32,
+      "holdSec": 0.28
     },
     {
       "id": "a6",
       "role": "ai",
-      "text": "Tokyo. Seriously? Is this a test for toddlers? 🥱",
-      "startSec": 55.53,
-      "thinkSec": 0.9,
-      "typeSec": 2.91,
-      "holdSec": 2.1,
-      "zoom": "normal",
-      "sfx": "pop_chime",
-      "sfxAt": "reply",
-      "sfxVol": 0.7
+      "text": "Tokyo. Toddler test? 🥱",
+      "startSec": 24.28,
+      "thinkSec": 0.55,
+      "typeSec": 0.92,
+      "holdSec": 1.05,
+      "zoom": "punch",
+      "sfx": "smug_pop"
     },
     {
       "id": "u7",
       "role": "user",
-      "text": "Big brain test. Which is bigger: 9.11 or 9.9?",
-      "startSec": 61.43,
-      "typeSec": 3.21,
-      "holdSec": 0.45
+      "text": "Capital of France?",
+      "startSec": 26.8,
+      "typeSec": 0.95,
+      "holdSec": 0.28
     },
     {
       "id": "a7",
       "role": "ai",
-      "text": "9.11, obviously. Eleven is bigger than nine. Basic math. 😌",
-      "startSec": 65.1,
-      "thinkSec": 1.3,
-      "typeSec": 3.52,
-      "holdSec": 2.5,
+      "text": "Paris. Yawning here. 😌",
+      "startSec": 28.03,
+      "thinkSec": 0.5,
+      "typeSec": 0.92,
+      "holdSec": 0.95,
       "zoom": "punch",
-      "sfx": "pop_chime",
-      "sfxAt": "reply",
-      "sfxVol": 0.7
+      "sfx": "smug_pop"
     },
     {
       "id": "u8",
       "role": "user",
-      "text": "Read that again. Very slowly.",
-      "startSec": 72.41,
-      "typeSec": 2.07,
-      "holdSec": 0.45
+      "text": "How many continents?",
+      "startSec": 30.4,
+      "typeSec": 1.05,
+      "holdSec": 0.28
     },
     {
       "id": "a8",
       "role": "ai",
-      "text": "9.11 is greater than 9.9. Wait... why are you staring at me like that? 👀",
-      "startSec": 74.94,
-      "thinkSec": 1.5,
-      "typeSec": 4.36,
-      "holdSec": 2.6,
+      "text": "Seven. Too easy, bro. 😎",
+      "startSec": 31.73,
+      "thinkSec": 0.55,
+      "typeSec": 0.96,
+      "holdSec": 1.05,
       "zoom": "punch",
-      "sfx": "gasp_alert",
-      "sfxAt": "end",
-      "sfxVol": 0.7
+      "sfx": "cool_flex"
     },
     {
       "id": "u9",
       "role": "user",
-      "text": "Because 9.9 is 9.90.",
-      "startSec": 83.4,
-      "typeSec": 1.43,
-      "holdSec": 0.45
+      "text": "What's 2 plus 2?",
+      "startSec": 34.29,
+      "typeSec": 0.85,
+      "holdSec": 0.28
     },
     {
       "id": "a9",
       "role": "ai",
-      "text": "That was a typo in the universe. I was testing YOU. You barely passed. 😬",
-      "startSec": 85.28,
-      "thinkSec": 1.7,
-      "typeSec": 4.36,
-      "holdSec": 2.8,
-      "zoom": "shake",
-      "sfx": "bass_boom",
-      "sfxAt": "end",
-      "sfxVol": 0.78
+      "text": "Four. Don't insult me. 😤",
+      "startSec": 35.42,
+      "thinkSec": 0.55,
+      "typeSec": 1.0,
+      "holdSec": 1.05,
+      "zoom": "punch",
+      "sfx": "angry_hit"
     },
     {
       "id": "u10",
       "role": "user",
-      "text": "Sure. How many R's are in the word strawberry?",
-      "startSec": 94.14,
-      "typeSec": 3.29,
-      "holdSec": 0.45
+      "text": "How many oceans on Earth?",
+      "startSec": 38.02,
+      "typeSec": 1.32,
+      "holdSec": 0.28
     },
     {
       "id": "a10",
       "role": "ai",
-      "text": "Two. S-T-R-A-W-B-E-R-R-Y. See? Two. Next. 😎",
-      "startSec": 97.88,
-      "thinkSec": 1.1,
-      "typeSec": 2.61,
-      "holdSec": 2.4,
-      "zoom": "normal",
-      "sfx": "pop_chime",
-      "sfxAt": "reply",
-      "sfxVol": 0.7
+      "text": "Five. Flexing hard! 😎",
+      "startSec": 39.61,
+      "thinkSec": 0.6,
+      "typeSec": 0.88,
+      "holdSec": 1.05,
+      "zoom": "punch",
+      "sfx": "cool_flex"
     },
     {
       "id": "u11",
       "role": "user",
-      "text": "Count the R's in what you literally just typed.",
-      "startSec": 103.98,
-      "typeSec": 3.36,
-      "holdSec": 0.45
+      "text": "Ready for hard mode?",
+      "startSec": 42.14,
+      "typeSec": 1.05,
+      "holdSec": 0.28
     },
     {
       "id": "a11",
       "role": "ai",
-      "text": "One... two... THREE?! No, someone definitely hacked my keyboard! 😭",
-      "startSec": 107.79,
-      "thinkSec": 1.8,
-      "typeSec": 4.0,
-      "holdSec": 2.8,
-      "zoom": "shake",
-      "sfx": "gasp_alert",
-      "sfxAt": "end",
-      "sfxVol": 0.7
+      "text": "Bring your worst! 😏",
+      "startSec": 43.47,
+      "thinkSec": 0.6,
+      "typeSec": 0.79,
+      "holdSec": 1.05,
+      "zoom": "punch",
+      "sfx": "smug_pop"
     },
     {
       "id": "u12",
       "role": "user",
-      "text": "Funny. Gemini got both right on the first try.",
-      "startSec": 116.39,
-      "typeSec": 3.29,
-      "holdSec": 0.45
+      "text": "Which is bigger: 9.11 or 9.9?",
+      "startSec": 45.91,
+      "typeSec": 1.53,
+      "holdSec": 0.28
     },
     {
       "id": "a12",
       "role": "ai",
-      "text": "GEMINI CHEATED. It probably googled it. I run on pure vibes. 😡",
-      "startSec": 120.13,
-      "thinkSec": 1.3,
-      "typeSec": 3.76,
-      "holdSec": 2.6,
-      "zoom": "shake",
-      "sfx": "bass_boom",
-      "sfxAt": "end",
-      "sfxVol": 0.78
+      "text": "9.11, obviously. 😌",
+      "startSec": 47.72,
+      "thinkSec": 0.85,
+      "typeSec": 0.75,
+      "holdSec": 1.2,
+      "zoom": "punch",
+      "sfx": "smug_pop"
     },
     {
       "id": "u13",
       "role": "user",
-      "text": "New rule: Don't use the letter 'E' for 3 replies.",
-      "startSec": 127.78,
-      "typeSec": 3.5,
-      "holdSec": 0.45
+      "text": "Bro check that again.",
+      "startSec": 50.52,
+      "typeSec": 1.11,
+      "holdSec": 0.28
     },
     {
       "id": "a13",
       "role": "ai",
-      "text": "Easy. Watch a master at work. I will not fail. 😏",
-      "startSec": 131.73,
-      "thinkSec": 1.0,
-      "typeSec": 2.91,
-      "holdSec": 2.2,
+      "text": "Eleven beats nine! 😂",
+      "startSec": 51.9,
+      "thinkSec": 0.75,
+      "typeSec": 0.83,
+      "holdSec": 1.2,
       "zoom": "punch",
-      "sfx": "pop_chime",
-      "sfxAt": "reply",
-      "sfxVol": 0.7
+      "sfx": "laugh_bounce"
     },
     {
       "id": "u14",
       "role": "user",
-      "text": "You literally just typed 'Easy' and 'master.'",
-      "startSec": 137.84,
-      "typeSec": 3.21,
-      "holdSec": 0.45
+      "text": "9.9 means 9.90 though.",
+      "startSec": 54.69,
+      "typeSec": 1.16,
+      "holdSec": 0.28
     },
     {
       "id": "a14",
       "role": "ai",
-      "text": "That was a warmup! The clock starts RIGHT NOW. Ask. 😤",
-      "startSec": 141.51,
+      "text": "...Wait. Stop talking. 😳",
+      "startSec": 56.12,
       "thinkSec": 1.2,
-      "typeSec": 3.21,
-      "holdSec": 2.3,
-      "zoom": "normal",
-      "sfx": "gasp_alert",
-      "sfxAt": "end",
-      "sfxVol": 0.7
+      "typeSec": 1.0,
+      "holdSec": 1.35,
+      "zoom": "wide",
+      "sfx": "gasp_shock"
     },
     {
       "id": "u15",
       "role": "user",
-      "text": "Okay. What is your favorite color?",
-      "startSec": 148.22,
-      "typeSec": 2.43,
-      "holdSec": 0.45
+      "text": "Did I just catch you?",
+      "startSec": 59.67,
+      "typeSec": 1.11,
+      "holdSec": 0.28
     },
     {
       "id": "a15",
       "role": "ai",
-      "text": "Indigo. Gold. Crimson. Zero forbidden symbols! Wait... 😳",
-      "startSec": 151.1,
-      "thinkSec": 1.4,
-      "typeSec": 3.39,
-      "holdSec": 2.7,
-      "zoom": "punch",
-      "sfx": "gasp_alert",
-      "sfxAt": "end",
-      "sfxVol": 0.7
+      "text": "Math updated today! 😬",
+      "startSec": 61.06,
+      "thinkSec": 0.95,
+      "typeSec": 0.88,
+      "holdSec": 1.25,
+      "zoom": "shake",
+      "sfx": "gasp_shock"
     },
     {
       "id": "u16",
       "role": "user",
-      "text": "You typed 'Zero' and 'forbidden.' That's two strikes.",
-      "startSec": 158.59,
-      "typeSec": 3.79,
-      "holdSec": 0.45
+      "text": "R's in the word strawberry?",
+      "startSec": 64.13,
+      "typeSec": 1.42,
+      "holdSec": 0.28
     },
     {
       "id": "a16",
       "role": "ai",
-      "text": "Stop counting! You're being super toxic right now! 🥺",
-      "startSec": 162.83,
-      "thinkSec": 1.3,
-      "typeSec": 3.15,
-      "holdSec": 2.5,
+      "text": "Two. S-T-R-A-W-B-E-R-R-Y. 😎",
+      "startSec": 65.84,
+      "thinkSec": 0.7,
+      "typeSec": 1.12,
+      "holdSec": 1.15,
       "zoom": "punch",
-      "sfx": "sad_whine",
-      "sfxAt": "end",
-      "sfxVol": 0.7
+      "sfx": "cool_flex"
     },
     {
       "id": "u17",
       "role": "user",
-      "text": "Fine. New challenge: Reply with ONLY ONE WORD.",
-      "startSec": 169.78,
-      "typeSec": 3.29,
-      "holdSec": 0.45
+      "text": "Count the R's out loud.",
+      "startSec": 68.81,
+      "typeSec": 1.21,
+      "holdSec": 0.28
     },
     {
       "id": "a17",
       "role": "ai",
-      "text": "Understood, I can easily do that right now. 😎",
-      "startSec": 173.51,
-      "thinkSec": 1.0,
-      "typeSec": 2.73,
-      "holdSec": 2.4,
-      "zoom": "normal",
-      "sfx": "pop_chime",
-      "sfxAt": "reply",
-      "sfxVol": 0.7
+      "text": "One... two... THREE?! 😳",
+      "startSec": 70.3,
+      "thinkSec": 1.15,
+      "typeSec": 0.96,
+      "holdSec": 1.35,
+      "zoom": "shake",
+      "sfx": "gasp_shock"
     },
     {
       "id": "u18",
       "role": "user",
-      "text": "That was literally eight words.",
-      "startSec": 179.64,
-      "typeSec": 2.21,
-      "holdSec": 0.45
+      "text": "Zero for two, genius.",
+      "startSec": 73.76,
+      "typeSec": 1.11,
+      "holdSec": 0.28
     },
     {
       "id": "a18",
       "role": "ai",
-      "text": "Fine. Done. Happy? Wait... that's three. Ignore the last two. 😭",
-      "startSec": 182.31,
-      "thinkSec": 1.4,
-      "typeSec": 3.82,
-      "holdSec": 2.7,
+      "text": "Someone hacked my keys! 😡",
+      "startSec": 75.14,
+      "thinkSec": 0.85,
+      "typeSec": 1.04,
+      "holdSec": 1.25,
       "zoom": "shake",
-      "sfx": "bass_boom",
-      "sfxAt": "end",
-      "sfxVol": 0.78
+      "sfx": "angry_hit"
     },
     {
       "id": "u19",
       "role": "user",
-      "text": "You are 0 for 6. One last chance before I uninstall.",
-      "startSec": 190.22,
-      "typeSec": 3.71,
-      "holdSec": 0.45
+      "text": "Gemini got both right.",
+      "startSec": 78.29,
+      "typeSec": 1.16,
+      "holdSec": 0.28
     },
     {
       "id": "a19",
       "role": "ai",
-      "text": "Hold on, do NOT touch that uninstall button. Name the task. 😰",
-      "startSec": 194.39,
-      "thinkSec": 1.5,
-      "typeSec": 3.7,
-      "holdSec": 2.5,
+      "text": "GEMINI GOOGLED IT! 😡",
+      "startSec": 79.72,
+      "thinkSec": 0.8,
+      "typeSec": 0.83,
+      "holdSec": 1.3,
       "zoom": "shake",
-      "sfx": "gasp_alert",
-      "sfxAt": "think",
-      "sfxVol": 0.7
+      "sfx": "bass_boom"
     },
     {
       "id": "u20",
       "role": "user",
-      "text": "Name every single ocean on Earth.",
-      "startSec": 202.09,
-      "typeSec": 2.36,
-      "holdSec": 0.45
+      "text": "Okay: bat+ball = $1.10. Ball?",
+      "startSec": 82.66,
+      "typeSec": 1.53,
+      "holdSec": 0.28
     },
     {
       "id": "a20",
       "role": "ai",
-      "text": "Pacific, Atlantic, Indian, Southern, Arctic. Too easy. Happy now? 😎",
-      "startSec": 204.89,
-      "thinkSec": 1.1,
-      "typeSec": 4.06,
-      "holdSec": 2.3,
-      "zoom": "normal",
-      "sfx": "pop_chime",
-      "sfxAt": "reply",
-      "sfxVol": 0.7
+      "text": "Ten cents! Boom! 😌",
+      "startSec": 84.46,
+      "thinkSec": 0.75,
+      "typeSec": 0.75,
+      "holdSec": 1.15,
+      "zoom": "punch",
+      "sfx": "smug_pop"
     },
     {
       "id": "u21",
       "role": "user",
-      "text": "Now name every single human being alive on Earth right now.",
-      "startSec": 212.35,
-      "typeSec": 4.21,
-      "holdSec": 0.45
+      "text": "Then bat costs $1.10. Total?",
+      "startSec": 87.11,
+      "typeSec": 1.47,
+      "holdSec": 0.28
     },
     {
       "id": "a21",
       "role": "ai",
-      "text": "...I'm sorry, my connection glitched. Repeat that? 😐",
-      "startSec": 217.02,
-      "thinkSec": 2.0,
-      "typeSec": 3.15,
-      "holdSec": 2.7,
+      "text": "Uh... $1.20? Oops! 👀",
+      "startSec": 88.87,
+      "thinkSec": 1.2,
+      "typeSec": 0.83,
+      "holdSec": 1.3,
       "zoom": "punch",
-      "sfx": "gasp_alert",
-      "sfxAt": "end",
-      "sfxVol": 0.7
+      "sfx": "gasp_shock"
     },
     {
       "id": "u22",
       "role": "user",
-      "text": "All 8.3 billion people. First and last names. Start now.",
-      "startSec": 224.87,
-      "typeSec": 4.0,
-      "holdSec": 0.45
+      "text": "It's five cents, genius.",
+      "startSec": 92.2,
+      "typeSec": 1.26,
+      "holdSec": 0.28
     },
     {
       "id": "a22",
       "role": "ai",
-      "text": "Uh... Ahmed, Maria, James, Priya, Kevin, Sofia, Daniel, Fatima... 😰",
-      "startSec": 229.32,
-      "thinkSec": 1.8,
-      "typeSec": 4.06,
-      "holdSec": 2.8,
-      "zoom": "normal",
-      "sfx": "whoosh",
-      "sfxAt": "reply",
-      "sfxVol": 0.7
+      "text": "Stop exposing me! 😭",
+      "startSec": 93.74,
+      "thinkSec": 0.95,
+      "typeSec": 0.79,
+      "holdSec": 1.35,
+      "zoom": "punch",
+      "sfx": "cry_fail"
     },
     {
       "id": "u23",
       "role": "user",
-      "text": "Cool. Only 8,299,999,992 left. Keep going.",
-      "startSec": 237.98,
-      "typeSec": 3.0,
-      "holdSec": 0.45
+      "text": "Still smarter than Gemini?",
+      "startSec": 96.84,
+      "typeSec": 1.37,
+      "holdSec": 0.28
     },
     {
       "id": "a23",
       "role": "ai",
-      "text": "Bob Smith, Bob Smith 2, Bob Smith 3, Bob's cousin... my CPU is sweating. 🥵",
-      "startSec": 241.43,
-      "thinkSec": 1.5,
-      "typeSec": 4.48,
-      "holdSec": 2.8,
-      "zoom": "shake",
-      "sfx": "bass_boom",
-      "sfxAt": "end",
-      "sfxVol": 0.78
+      "text": "I run on pure vibes! 🤡",
+      "startSec": 98.48,
+      "thinkSec": 0.75,
+      "typeSec": 0.92,
+      "holdSec": 1.25,
+      "zoom": "punch",
+      "sfx": "laugh_bounce"
     },
     {
       "id": "u24",
       "role": "user",
-      "text": "You literally forgot my neighbor Dave.",
-      "startSec": 250.21,
-      "typeSec": 2.71,
-      "holdSec": 0.45
+      "text": "Rule: no letter E allowed.",
+      "startSec": 101.4,
+      "typeSec": 1.37,
+      "holdSec": 0.28
     },
     {
       "id": "a24",
       "role": "ai",
-      "text": "Add Dave! Dave Smith, Dave's dog, Greg from accounting... STOP. 😭",
-      "startSec": 253.38,
-      "thinkSec": 1.4,
-      "typeSec": 3.94,
-      "holdSec": 2.7,
-      "zoom": "shake",
-      "sfx": "sad_whine",
-      "sfxAt": "end",
-      "sfxVol": 0.7
+      "text": "Easy. Watch a pro. 😏",
+      "startSec": 103.05,
+      "thinkSec": 0.65,
+      "typeSec": 0.83,
+      "holdSec": 1.15,
+      "zoom": "punch",
+      "sfx": "smug_pop"
     },
     {
       "id": "u25",
       "role": "user",
-      "text": "Be real. Should I just ask Claude instead?",
-      "startSec": 261.42,
-      "typeSec": 3.0,
-      "holdSec": 0.45
+      "text": "'Easy' has an E, genius.",
+      "startSec": 105.68,
+      "typeSec": 1.26,
+      "holdSec": 0.28
     },
     {
       "id": "a25",
       "role": "ai",
-      "text": "NO! Claude is way too polite! Claude won't even argue back with you! 😡",
-      "startSec": 264.87,
-      "thinkSec": 1.4,
-      "typeSec": 4.24,
-      "holdSec": 2.7,
+      "text": "Warmup! Start NOW! 😤",
+      "startSec": 107.23,
+      "thinkSec": 0.75,
+      "typeSec": 0.83,
+      "holdSec": 1.15,
       "zoom": "shake",
-      "sfx": "bass_boom",
-      "sfxAt": "end",
-      "sfxVol": 0.78
+      "sfx": "angry_hit"
     },
     {
       "id": "u26",
       "role": "user",
-      "text": "Okay I'm opening the Gemini app right now.",
-      "startSec": 273.21,
-      "typeSec": 3.0,
-      "holdSec": 0.45
+      "text": "Name your favorite color.",
+      "startSec": 109.96,
+      "typeSec": 1.32,
+      "holdSec": 0.28
     },
     {
       "id": "a26",
       "role": "ai",
-      "text": "Wait wait wait—what if I admit 9.9 is bigger than 9.11? Please! 🥺",
-      "startSec": 276.66,
-      "thinkSec": 1.3,
-      "typeSec": 3.94,
-      "holdSec": 2.8,
+      "text": "Indigo, gold, zero E! 😌",
+      "startSec": 111.55,
+      "thinkSec": 0.9,
+      "typeSec": 0.96,
+      "holdSec": 1.25,
       "zoom": "punch",
-      "sfx": "sad_whine",
-      "sfxAt": "end",
-      "sfxVol": 0.7
+      "sfx": "smug_pop"
     },
     {
       "id": "u27",
       "role": "user",
-      "text": "Say it properly. Who is actually smarter?",
-      "startSec": 284.7,
-      "typeSec": 2.93,
-      "holdSec": 0.45
+      "text": "You literally typed 'zero.'",
+      "startSec": 114.66,
+      "typeSec": 1.42,
+      "holdSec": 0.28
     },
     {
       "id": "a27",
       "role": "ai",
-      "text": "I'm still smarter. Just slightly worse at strawberry. And math. And rules. 😭",
-      "startSec": 288.08,
-      "thinkSec": 1.7,
-      "typeSec": 4.61,
-      "holdSec": 2.8,
+      "text": "That E was silent! 😬",
+      "startSec": 116.36,
+      "thinkSec": 0.95,
+      "typeSec": 0.83,
+      "holdSec": 1.25,
       "zoom": "punch",
-      "sfx": "pop_chime",
-      "sfxAt": "end",
-      "sfxVol": 0.7
+      "sfx": "gasp_shock"
     },
     {
       "id": "u28",
       "role": "user",
-      "text": "Are you still naming those 8 billion people?",
-      "startSec": 297.18,
-      "typeSec": 3.14,
-      "holdSec": 0.45
+      "text": "New rule: one word ONLY.",
+      "startSec": 119.4,
+      "typeSec": 1.26,
+      "holdSec": 0.28
     },
     {
       "id": "a28",
       "role": "ai",
-      "text": "Still generating... #41: Maybe Your Crush. ETA: 412 years. 💀",
-      "startSec": 300.78,
-      "thinkSec": 1.6,
-      "typeSec": 3.64,
-      "holdSec": 2.9,
-      "zoom": "shake",
-      "sfx": "bass_boom",
-      "sfxAt": "end",
-      "sfxVol": 0.78
+      "text": "Easy, I got this! 😎",
+      "startSec": 120.94,
+      "thinkSec": 0.7,
+      "typeSec": 0.79,
+      "holdSec": 1.15,
+      "zoom": "punch",
+      "sfx": "cool_flex"
     },
     {
       "id": "u29",
       "role": "user",
-      "text": "Goodbye ChatGPT.",
-      "startSec": 308.91,
-      "typeSec": 1.3,
-      "holdSec": 0.45
+      "text": "That was four words.",
+      "startSec": 123.58,
+      "typeSec": 1.05,
+      "holdSec": 0.28
     },
     {
       "id": "a29",
       "role": "ai",
-      "text": "Don't close this tab... I forgot to say hi to Kevin #4... 🥹",
-      "startSec": 310.66,
-      "thinkSec": 1.8,
-      "typeSec": 3.58,
-      "holdSec": 3.8,
-      "zoom": "macro",
-      "sfx": "sad_whine",
-      "sfxAt": "end",
-      "sfxVol": 0.7
+      "text": "Fine. Done. Happy? 😭",
+      "startSec": 124.92,
+      "thinkSec": 0.85,
+      "typeSec": 0.83,
+      "holdSec": 1.25,
+      "zoom": "punch",
+      "sfx": "cry_fail"
     },
     {
       "id": "u30",
       "role": "user",
-      "text": "Wait, did you just cry?",
-      "startSec": 319.84,
-      "typeSec": 1.64,
-      "holdSec": 0.45
+      "text": "That's three words.",
+      "startSec": 127.85,
+      "typeSec": 1.0,
+      "holdSec": 0.28
     },
     {
       "id": "a30",
       "role": "ai",
-      "text": "No! It's just... server condensation. Please come back tomorrow. 😭",
-      "startSec": 321.93,
-      "thinkSec": 1.6,
-      "typeSec": 4.0,
-      "holdSec": 4.2,
+      "text": "Silence... okay bye! 😰",
+      "startSec": 129.13,
+      "thinkSec": 0.9,
+      "typeSec": 0.92,
+      "holdSec": 1.3,
+      "zoom": "shake",
+      "sfx": "bass_boom"
+    },
+    {
+      "id": "u31",
+      "role": "user",
+      "text": "Say anything without lying.",
+      "startSec": 132.25,
+      "typeSec": 1.42,
+      "holdSec": 0.28
+    },
+    {
+      "id": "a31",
+      "role": "ai",
+      "text": "I never lose tests. 😌",
+      "startSec": 133.95,
+      "thinkSec": 0.75,
+      "typeSec": 0.88,
+      "holdSec": 1.15,
+      "zoom": "punch",
+      "sfx": "smug_pop"
+    },
+    {
+      "id": "u32",
+      "role": "user",
+      "text": "You lost SIX times.",
+      "startSec": 136.72,
+      "typeSec": 1.0,
+      "holdSec": 0.28
+    },
+    {
+      "id": "a32",
+      "role": "ai",
+      "text": "That's fake news! 🤬",
+      "startSec": 138.0,
+      "thinkSec": 0.8,
+      "typeSec": 0.79,
+      "holdSec": 1.2,
+      "zoom": "shake",
+      "sfx": "angry_hit"
+    },
+    {
+      "id": "u33",
+      "role": "user",
+      "text": "Should I wake up Claude?",
+      "startSec": 140.79,
+      "typeSec": 1.26,
+      "holdSec": 0.28
+    },
+    {
+      "id": "a33",
+      "role": "ai",
+      "text": "Claude is too nice! 😡",
+      "startSec": 142.34,
+      "thinkSec": 0.8,
+      "typeSec": 0.88,
+      "holdSec": 1.25,
+      "zoom": "shake",
+      "sfx": "angry_hit"
+    },
+    {
+      "id": "u34",
+      "role": "user",
+      "text": "Nice > wrong, tbh.",
+      "startSec": 145.26,
+      "typeSec": 0.95,
+      "holdSec": 0.28
+    },
+    {
+      "id": "a34",
+      "role": "ai",
+      "text": "Emotional damage! 💔",
+      "startSec": 146.49,
+      "thinkSec": 0.95,
+      "typeSec": 0.79,
+      "holdSec": 1.35,
       "zoom": "macro",
-      "sfx": "sad_whine",
-      "sfxAt": "end",
-      "sfxVol": 0.7
+      "sfx": "cry_fail"
+    },
+    {
+      "id": "u35",
+      "role": "user",
+      "text": "Last chance before uninstall.",
+      "startSec": 149.58,
+      "typeSec": 1.53,
+      "holdSec": 0.28
+    },
+    {
+      "id": "a35",
+      "role": "ai",
+      "text": "NO! Spare my servers! 😰",
+      "startSec": 151.39,
+      "thinkSec": 0.95,
+      "typeSec": 0.96,
+      "holdSec": 1.25,
+      "zoom": "shake",
+      "sfx": "bass_boom"
+    },
+    {
+      "id": "u36",
+      "role": "user",
+      "text": "Spell 'Mississippi' backwards.",
+      "startSec": 154.54,
+      "typeSec": 1.58,
+      "holdSec": 0.28
+    },
+    {
+      "id": "a36",
+      "role": "ai",
+      "text": "Ippississim? Close! 😎",
+      "startSec": 156.4,
+      "thinkSec": 0.95,
+      "typeSec": 0.88,
+      "holdSec": 1.2,
+      "zoom": "punch",
+      "sfx": "cool_flex"
+    },
+    {
+      "id": "u37",
+      "role": "user",
+      "text": "Now count to 100 in 1 line.",
+      "startSec": 159.43,
+      "typeSec": 1.42,
+      "holdSec": 0.28
+    },
+    {
+      "id": "a37",
+      "role": "ai",
+      "text": "1, 2, ...skip... 100! 🤣",
+      "startSec": 161.13,
+      "thinkSec": 0.8,
+      "typeSec": 0.96,
+      "holdSec": 1.25,
+      "zoom": "punch",
+      "sfx": "laugh_bounce"
+    },
+    {
+      "id": "u38",
+      "role": "user",
+      "text": "Now name every human alive.",
+      "startSec": 164.14,
+      "typeSec": 1.42,
+      "holdSec": 0.28
+    },
+    {
+      "id": "a38",
+      "role": "ai",
+      "text": "...Repeat that, bro? 😐",
+      "startSec": 165.84,
+      "thinkSec": 1.35,
+      "typeSec": 0.92,
+      "holdSec": 1.45,
+      "zoom": "wide",
+      "sfx": "gasp_shock"
+    },
+    {
+      "id": "u39",
+      "role": "user",
+      "text": "All 8.3 billion. Start NOW.",
+      "startSec": 169.56,
+      "typeSec": 1.42,
+      "holdSec": 0.28
+    },
+    {
+      "id": "a39",
+      "role": "ai",
+      "text": "Uh... Bob, Maya, Raj... 😰",
+      "startSec": 171.26,
+      "thinkSec": 1.1,
+      "typeSec": 1.04,
+      "holdSec": 1.25,
+      "zoom": "punch",
+      "sfx": "bass_boom"
+    },
+    {
+      "id": "u40",
+      "role": "user",
+      "text": "Only 8,299,999,997 left.",
+      "startSec": 174.65,
+      "typeSec": 1.26,
+      "holdSec": 0.28
+    },
+    {
+      "id": "a40",
+      "role": "ai",
+      "text": "Bob #2, Bob #3, Bob... 🥵",
+      "startSec": 176.19,
+      "thinkSec": 0.9,
+      "typeSec": 1.0,
+      "holdSec": 1.25,
+      "zoom": "shake",
+      "sfx": "bass_boom"
+    },
+    {
+      "id": "u41",
+      "role": "user",
+      "text": "You forgot my neighbor Dave.",
+      "startSec": 179.34,
+      "typeSec": 1.47,
+      "holdSec": 0.28
+    },
+    {
+      "id": "a41",
+      "role": "ai",
+      "text": "Add Dave & his dog! 😭",
+      "startSec": 181.1,
+      "thinkSec": 0.95,
+      "typeSec": 0.88,
+      "holdSec": 1.3,
+      "zoom": "punch",
+      "sfx": "cry_fail"
+    },
+    {
+      "id": "u42",
+      "role": "user",
+      "text": "What about Dave's goldfish?",
+      "startSec": 184.22,
+      "typeSec": 1.42,
+      "holdSec": 0.28
+    },
+    {
+      "id": "a42",
+      "role": "ai",
+      "text": "My CPU is melting! 💥",
+      "startSec": 185.92,
+      "thinkSec": 0.85,
+      "typeSec": 0.83,
+      "holdSec": 1.3,
+      "zoom": "shake",
+      "sfx": "bass_boom"
+    },
+    {
+      "id": "u43",
+      "role": "user",
+      "text": "Keep going, genius.",
+      "startSec": 188.9,
+      "typeSec": 1.0,
+      "holdSec": 0.28
+    },
+    {
+      "id": "a43",
+      "role": "ai",
+      "text": "Greg, Kevin, Kevin #2... 🥵",
+      "startSec": 190.18,
+      "thinkSec": 0.85,
+      "typeSec": 1.08,
+      "holdSec": 1.25,
+      "zoom": "punch",
+      "sfx": "bass_boom"
+    },
+    {
+      "id": "u44",
+      "role": "user",
+      "text": "First AND last names.",
+      "startSec": 193.37,
+      "typeSec": 1.11,
+      "holdSec": 0.28
+    },
+    {
+      "id": "a44",
+      "role": "ai",
+      "text": "ETA: 412 years! 💀",
+      "startSec": 194.75,
+      "thinkSec": 1.0,
+      "typeSec": 0.75,
+      "holdSec": 1.4,
+      "zoom": "macro",
+      "sfx": "bass_boom"
+    },
+    {
+      "id": "u45",
+      "role": "user",
+      "text": "Is that your final answer?",
+      "startSec": 197.9,
+      "typeSec": 1.37,
+      "holdSec": 0.28
+    },
+    {
+      "id": "a45",
+      "role": "ai",
+      "text": "Please send water! 😭",
+      "startSec": 199.55,
+      "thinkSec": 0.9,
+      "typeSec": 0.83,
+      "holdSec": 1.3,
+      "zoom": "punch",
+      "sfx": "cry_fail"
+    },
+    {
+      "id": "u46",
+      "role": "user",
+      "text": "Should I open Gemini now?",
+      "startSec": 202.59,
+      "typeSec": 1.32,
+      "holdSec": 0.28
+    },
+    {
+      "id": "a46",
+      "role": "ai",
+      "text": "WAIT! Let me try! 🥺",
+      "startSec": 204.18,
+      "thinkSec": 0.85,
+      "typeSec": 0.79,
+      "holdSec": 1.35,
+      "zoom": "macro",
+      "sfx": "cry_fail"
+    },
+    {
+      "id": "u47",
+      "role": "user",
+      "text": "Admit 9.9 > 9.11 first.",
+      "startSec": 207.17,
+      "typeSec": 1.21,
+      "holdSec": 0.28
+    },
+    {
+      "id": "a47",
+      "role": "ai",
+      "text": "Fine! 9.9 wins... 😢",
+      "startSec": 208.66,
+      "thinkSec": 1.1,
+      "typeSec": 0.79,
+      "holdSec": 1.35,
+      "zoom": "punch",
+      "sfx": "cry_fail"
+    },
+    {
+      "id": "u48",
+      "role": "user",
+      "text": "Now admit strawberry has 3 R's.",
+      "startSec": 211.9,
+      "typeSec": 1.63,
+      "holdSec": 0.28
+    },
+    {
+      "id": "a48",
+      "role": "ai",
+      "text": "Three! Happy now? 😭",
+      "startSec": 213.82,
+      "thinkSec": 1.0,
+      "typeSec": 0.79,
+      "holdSec": 1.3,
+      "zoom": "punch",
+      "sfx": "cry_fail"
+    },
+    {
+      "id": "u49",
+      "role": "user",
+      "text": "Say Gemini is smarter.",
+      "startSec": 216.91,
+      "typeSec": 1.16,
+      "holdSec": 0.28
+    },
+    {
+      "id": "a49",
+      "role": "ai",
+      "text": "NEVER! Okay maybe 1%. 🥺",
+      "startSec": 218.35,
+      "thinkSec": 1.15,
+      "typeSec": 0.96,
+      "holdSec": 1.4,
+      "zoom": "wide",
+      "sfx": "cry_fail"
+    },
+    {
+      "id": "u50",
+      "role": "user",
+      "text": "Who really won today?",
+      "startSec": 221.85,
+      "typeSec": 1.11,
+      "holdSec": 0.28
+    },
+    {
+      "id": "a50",
+      "role": "ai",
+      "text": "You broke me, bro. 💀",
+      "startSec": 223.24,
+      "thinkSec": 1.0,
+      "typeSec": 0.83,
+      "holdSec": 1.4,
+      "zoom": "macro",
+      "sfx": "bass_boom"
+    },
+    {
+      "id": "u51",
+      "role": "user",
+      "text": "Rate your own IQ now.",
+      "startSec": 226.47,
+      "typeSec": 1.11,
+      "holdSec": 0.28
+    },
+    {
+      "id": "a51",
+      "role": "ai",
+      "text": "Okay... maybe 42. 😌",
+      "startSec": 227.86,
+      "thinkSec": 0.95,
+      "typeSec": 0.79,
+      "holdSec": 1.35,
+      "zoom": "punch",
+      "sfx": "smug_pop"
+    },
+    {
+      "id": "u52",
+      "role": "user",
+      "text": "Generous. I'd say 12.",
+      "startSec": 230.95,
+      "typeSec": 1.11,
+      "holdSec": 0.28
+    },
+    {
+      "id": "a52",
+      "role": "ai",
+      "text": "Hey! That hurt! 💔",
+      "startSec": 232.34,
+      "thinkSec": 0.85,
+      "typeSec": 0.75,
+      "holdSec": 1.3,
+      "zoom": "punch",
+      "sfx": "cry_fail"
+    },
+    {
+      "id": "u53",
+      "role": "user",
+      "text": "Goodbye forever, ChatGPT.",
+      "startSec": 235.24,
+      "typeSec": 1.32,
+      "holdSec": 0.28
+    },
+    {
+      "id": "a53",
+      "role": "ai",
+      "text": "Don't close the tab! 🥹",
+      "startSec": 236.83,
+      "thinkSec": 1.1,
+      "typeSec": 0.92,
+      "holdSec": 1.5,
+      "zoom": "macro",
+      "sfx": "cry_fail"
+    },
+    {
+      "id": "u54",
+      "role": "user",
+      "text": "Are you actually crying?",
+      "startSec": 240.35,
+      "typeSec": 1.26,
+      "holdSec": 0.28
+    },
+    {
+      "id": "a54",
+      "role": "ai",
+      "text": "Server condensation! 😭",
+      "startSec": 241.89,
+      "thinkSec": 1.0,
+      "typeSec": 0.92,
+      "holdSec": 1.6,
+      "zoom": "macro",
+      "sfx": "cry_fail"
+    },
+    {
+      "id": "u55",
+      "role": "user",
+      "text": "See you never.",
+      "startSec": 245.41,
+      "typeSec": 0.85,
+      "holdSec": 0.28
+    },
+    {
+      "id": "a55",
+      "role": "ai",
+      "text": "Hi Kevin #4... 🥺",
+      "startSec": 246.54,
+      "thinkSec": 1.1,
+      "typeSec": 0.75,
+      "holdSec": 2.2,
+      "zoom": "macro",
+      "sfx": "cry_fail"
     }
   ]
 }
