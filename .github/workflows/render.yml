@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: "preview (25s fast check) or full (5-6 min video)"
+        description: "preview (30s fast check) or full (complete video)"
         required: true
         default: "preview"
         type: choice
@@ -41,18 +41,20 @@ jobs:
         with:
           node-version: "20"
 
-      - name: Install ffmpeg and fonts
+      - name: Install ffmpeg, FluidSynth SoundFont, and fonts
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y -qq ffmpeg fonts-noto-color-emoji fonts-roboto fonts-liberation
-          sudo apt-get install -y -qq fonts-inter || true
+          sudo apt-get install -y -qq ffmpeg fluidsynth fluid-soundfont-gm fonts-noto-color-emoji fonts-roboto fonts-liberation
           sudo fc-cache -f
-          fc-list : family | grep -iE "noto color|roboto|inter" | sort -u | head -n 10
+          ls -lh /usr/share/sounds/sf2/ || true
 
       - name: Install npm dependencies
         run: npm install --no-audit --no-fund
 
-      - name: Mix master audio track
+      - name: Fetch glossy 3D emojis (Microsoft Fluent 3D)
+        run: python3 scripts/fetch_emojis.py
+
+      - name: Mix FluidSynth master audio track
         run: python3 scripts/mix_audio.py
 
       - name: Select target mode
@@ -65,7 +67,7 @@ jobs:
             echo "artifact=chat-video-full" >> "$GITHUB_OUTPUT"
           else
             echo "comp=PreviewComp" >> "$GITHUB_OUTPUT"
-            echo "out=out/preview_25s.mp4" >> "$GITHUB_OUTPUT"
+            echo "out=out/preview_30s.mp4" >> "$GITHUB_OUTPUT"
             echo "artifact=chat-video-preview" >> "$GITHUB_OUTPUT"
           fi
 
