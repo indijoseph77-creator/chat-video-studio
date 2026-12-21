@@ -156,13 +156,52 @@ def render_midi_to_mono(sf2, midi_obj, max_dur_sec, tmp_dir, tag, hp_hz=0):
 def build_sf2_sfx_pack(sf2, tmp_dir):
     pack = {}
 
-    # Crisp phone/mechanical key tap variations (Woodblock + rimshot transients)
-    taps = []
-    for note, vel, hp in ((76, 118, 950), (77, 112, 820), (37, 108, 1200), (76, 100, 1100)):
-        m = MidiWriter(120)
-        m.note(9, note, vel, 0.0, 0.04)
-        taps.append(render_midi_to_mono(sf2, m, 0.055, tmp_dir, f"tap_{note}_{vel}", hp_hz=hp))
-    pack["type_vars"] = taps
+    # Soft muted smartphone/laptop key taps (replaces loud hollow woodblock)
+    def make_soft_key_tap(seed, fc_hz, body_hz, tag):
+        rng_k = random.Random(seed)
+        dur_k = 0.024
+        nk = int(SR * dur_k)
+        raw_i16 = array.array("h", [0] * nk)
+        for i in range(nk):
+            t = i / SR
+            nz = rng_k.uniform(-1.0, 1.0) * math.exp(-420.0 * t)
+            body = math.sin(2.0 * math.pi * body_hz * t) * math.exp(-450.0 * t) * 0.25
+            attack = min(1.0, t / 0.0008)
+            s = max(-0.98, min(0.98, (nz * 0.78 + body) * attack))
+            raw_i16[i] = int(s * 32767)
+        in_wav = os.path.join(tmp_dir, f"{tag}_in.wav")
+        with wave.open(in_wav, "wb") as wf:
+            wf.setnchannels(1)
+            wf.setsampwidth(2)
+            wf.setframerate(SR)
+            wf.writeframes(raw_i16.tobytes())
+        af = (
+            f"highpass=f=240,"
+            f"equalizer=f={fc_hz}:width_type=o:width=1.2:g=5,"
+            f"lowpass=f=3200,"
+            f"afade=t=out:st=0.012:d=0.012"
+        )
+        res = subprocess.run(
+            ["ffmpeg", "-y", "-v", "error", "-i", in_wav, "-af", af,
+             "-f", "s16le", "-ac", "1", "-ar", str(SR), "-"],
+            capture_output=True, check=True,
+        )
+        arr = array.array("h")
+        arr.frombytes(res.stdout)
+        samples = [x / 32768.0 for x in arr]
+        peak = max((abs(x) for x in samples), default=0.0)
+        if peak > 0.005:
+            gain = 0.55 / peak
+            samples = [x * gain for x in samples]
+        return samples
+
+    pack["type_vars"] = [
+        make_soft_key_tap(11, 1850, 175, "kt1"),
+        make_soft_key_tap(23, 2150, 195, "kt2"),
+        make_soft_key_tap(37, 2450, 185, "kt3"),
+        make_soft_key_tap(53, 1980, 165, "kt4"),
+        make_soft_key_tap(71, 2300, 205, "kt5"),
+    ]
 
     # Tiny send pop click
     m = MidiWriter(120)
@@ -413,10 +452,15 @@ def main():
         for m in data["messages"]:
             if m["role"] == "user":
                 chars = max(1, len(m["text"]))
-                step = 2 if chars > 18 else 1
-                for i in range(0, chars, step):
-                    t = m["startSec"] + (i / chars) * m["typeSec"] + rng.uniform(-0.006, 0.006)
-                    add_clip(bus, rng.choice(type_vars), t, rng.uniform(0.24, 0.34))
+                last_t = -1.0
+                for i in range(chars):
+                    if m["text"][i] == " ":
+                        continue
+                    t = m["startSec"] + (i / chars) * m["typeSec"] + rng.uniform(-0.004, 0.004)
+                    if t - last_t < 0.085:
+                        continue
+                    last_t = t
+                    add_clip(bus, rng.choice(type_vars), t, rng.uniform(0.16, 0.23))
                 add_clip(bus, send_pop, m["startSec"] + m["typeSec"], 0.32)
             else:
                 think_s = m.get("thinkSec", 0.65)
