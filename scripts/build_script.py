@@ -76,26 +76,29 @@ ITEMS = [
     ("card", None, "AI RELATIONSHIP STATUS: TERMINATED \U0001F480", 0, 3.20, "wide", "terminated"),
 ]
 
-t, msgs, counts = 0.22, [], {}
+PACE = 2.0  # 2.0 = exact 0.5x speed (1.5 = ~0.67x, 1.33 = ~0.75x)
+t, msgs, counts = round(0.22 * PACE, 2), [], {}
 for idx, (role, spk, text, think_s, hold_s, zoom, sfx) in enumerate(ITEMS, start=1):
     counts[role] = counts.get(role, 0) + 1
+    hs = round(hold_s * PACE, 2)
     if role == "user":
-        ut = max(0.55, min(2.0, len(text) / 22.0))
-        msgs.append({"id": f"m{idx}", "role": "user", "text": text, "startSec": round(t, 2), "typeSec": round(ut, 2), "holdSec": hold_s})
-        t += ut + hold_s
+        ut = round(max(0.55, min(2.0, len(text) / 22.0)) * PACE, 2)
+        msgs.append({"id": f"m{idx}", "role": "user", "text": text, "startSec": round(t, 2), "typeSec": ut, "holdSec": hs})
+        t += ut + hs
     elif role == "ai":
-        at = max(0.55, min(1.12, len(text) / 30.0))
-        msgs.append({"id": f"m{idx}", "role": "ai", "speaker": spk, "text": text, "startSec": round(t, 2), "thinkSec": round(think_s, 2), "typeSec": round(at, 2), "holdSec": round(hold_s, 2), "zoom": zoom, "sfx": sfx})
-        t += think_s + at + hold_s
+        ts = round(think_s * PACE, 2)
+        at = round(max(0.55, min(1.12, len(text) / 30.0)) * PACE, 2)
+        msgs.append({"id": f"m{idx}", "role": "ai", "speaker": spk, "text": text, "startSec": round(t, 2), "thinkSec": ts, "typeSec": at, "holdSec": hs, "zoom": zoom, "sfx": sfx})
+        t += ts + at + hs
     elif role == "gag_siri":
-        ut, inter_s, bs_s = 1.05, 0.85, 0.88
-        msgs.append({"id": f"m{idx}", "role": "gag_siri", "text": text, "startSec": round(t, 2), "typeSec": ut, "interruptSec": inter_s, "backspaceSec": bs_s, "holdSec": hold_s, "sfx": sfx})
-        t += ut + inter_s + bs_s + hold_s
+        ut, inter_s, bs_s = round(1.05 * PACE, 2), round(0.85 * PACE, 2), round(0.88 * PACE, 2)
+        msgs.append({"id": f"m{idx}", "role": "gag_siri", "text": text, "startSec": round(t, 2), "typeSec": ut, "interruptSec": inter_s, "backspaceSec": bs_s, "holdSec": hs, "sfx": sfx})
+        t += ut + inter_s + bs_s + hs
     else:
-        msgs.append({"id": f"m{idx}", "role": role, "text": text, "startSec": round(t, 2), "typeSec": 0.0, "holdSec": hold_s, "zoom": zoom, "sfx": sfx})
-        t += hold_s
+        msgs.append({"id": f"m{idx}", "role": role, "text": text, "startSec": round(t, 2), "typeSec": 0.0, "holdSec": hs, "zoom": zoom, "sfx": sfx})
+        t += hs
 
-total = round(t + 0.3, 2)
+total = round(t + 0.6, 2)
 out = {"theme": "chatgpt", "width": 1920, "height": 1080, "fps": 60, "duration": total, "messages": msgs}
 open("src/data/script.json", "w", encoding="utf-8").write(json.dumps(out, indent=2, ensure_ascii=False))
-print(f"SCRIPT_OK events={len(msgs)} counts={counts} duration={total:.2f}s ({total/60:.2f} min)")
+print(f"SCRIPT_05X_OK events={len(msgs)} duration={total:.2f}s ({total/60:.2f} min)")

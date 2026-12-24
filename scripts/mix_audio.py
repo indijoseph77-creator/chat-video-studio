@@ -12,7 +12,7 @@ import wave
 SR = 44100
 PPQ = 480
 EXTS = (".mp3", ".wav", ".ogg", ".m4a")
-STAGE2_DELAY = 0.36  # Must match src/ChatVideo.tsx STAGE2_DELAY!
+STAGE2_DELAY = 0.72  # Must match src/ChatVideo.tsx STAGE2_DELAY!
 
 EMOJI_SFX = {
     "\U0001F60C": "smug_pop",
@@ -506,12 +506,12 @@ def main():
             if role == "gag_dual":
                 st = m["startSec"]
                 add_clip(bus, whoosh, max(0.0, st - 0.04), 0.34)
-                for off, vl in ((0.05, 0.40), (0.28, 0.36), (0.72, 0.32), (1.12, 0.36)):
+                for off, vl in ((0.10, 0.40), (0.56, 0.36), (1.44, 0.32), (2.24, 0.36)):
                     add_clip(bus, chime, st + off, vl)
                 t_dot = st + 0.10
                 while t_dot < st + m.get("holdSec", 1.85) - 0.15:
                     add_clip(bus, rng.choice(type_vars), t_dot, rng.uniform(0.11, 0.16))
-                    t_dot += 0.13
+                    t_dot += 0.18
                 continue
             if role == "card":
                 st = m["startSec"]
@@ -519,7 +519,7 @@ def main():
                 add_clip(bus, get_sfx("bass_boom"), st + 0.03, 0.92)
                 add_clip(bus, get_sfx("gasp_shock"), st + 0.05, 0.62)
                 if m.get("sfx") == "terminated":
-                    add_clip(bus, get_sfx("cry_fail"), st + 0.68, 0.80)
+                    add_clip(bus, get_sfx("cry_fail"), st + 1.05, 0.80)
                 continue
             if role == "user":
                 chars = max(1, len(m["text"]))

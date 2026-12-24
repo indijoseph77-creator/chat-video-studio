@@ -29,7 +29,7 @@ type ShakeEvt = { at: number; dur: number; amp: number };
 type FlashEvt = { at: number; color: string; alpha: number };
 type FadeEvt = { at: number; dur: number; to: number };
 
-const STAGE2_DELAY = 0.36; // Must match scripts/mix_audio.py!
+const STAGE2_DELAY = 0.72; // Must match scripts/mix_audio.py!
 const STAGE_W = 1920, STAGE_H = 1080;
 const FEED_MAX_W = 980, FEED_PAD_X = 24;
 const AI_LEFT_X = (STAGE_W - FEED_MAX_W) / 2 + FEED_PAD_X; // 494
@@ -172,7 +172,7 @@ const ActionIcons: React.FC<{ color: string; opacity: number }> = ({ color, opac
 };
 
 const ThinkingDots: React.FC<{ color: string; tSec: number; speed?: number; phase?: number; height?: number }> = ({
-  color, tSec, speed = 9.5, phase = 0, height = AI_LINE_H,
+  color, tSec, speed = 6.0, phase = 0, height = AI_LINE_H,
 }) => (
   <div style={{ display: "flex", alignItems: "center", gap: 10, height }}>
     {[0, 1, 2].map((i) => {
@@ -191,27 +191,27 @@ function buildTimeline(items: ScriptItem[], fontFamily: string) {
   const shakes: ShakeEvt[] = [], flashes: FlashEvt[] = [], focusFades: FadeEvt[] = [{ at: 0, dur: 0.01, to: 0 }];
   for (const m of items) {
     if (m.role === "user") {
-      focusFades.push({ at: Math.max(0, m.startSec - 0.14), dur: 0.14, to: 0 });
-      keys.push({ at: Math.max(0, m.startSec - 0.16), dur: 0.22, ...TYPING_START });
+      focusFades.push({ at: Math.max(0, m.startSec - 0.26), dur: 0.26, to: 0 });
+      keys.push({ at: Math.max(0, m.startSec - 0.30), dur: 0.42, ...TYPING_START });
       keys.push({ at: m.startSec + 0.08, dur: Math.max(0.25, m.typeSec * 0.9), scale: 1.54, x: 966, y: 764, tilt: 0.3 });
     } else if (m.role === "gag_siri") {
       const intAt = m.startSec + m.typeSec;
-      focusFades.push({ at: Math.max(0, m.startSec - 0.12), dur: 0.12, to: 0 });
-      keys.push({ at: m.startSec, dur: 0.2, ...TYPING_START });
+      focusFades.push({ at: Math.max(0, m.startSec - 0.20), dur: 0.22, to: 0 });
+      keys.push({ at: m.startSec, dur: 0.38, ...TYPING_START });
       keys.push({ at: m.startSec + 0.1, dur: m.typeSec * 0.85, scale: 1.55, x: 960, y: 768, tilt: -0.25 });
       shakes.push({ at: intAt + 0.02, dur: 0.30, amp: 14 });
       flashes.push({ at: intAt + 0.02, color: "#ff4d4f", alpha: 0.16 });
       keys.push({ at: intAt + (m.interruptSec ?? 0.85), dur: m.backspaceSec ?? 0.88, ...TYPING_START });
     } else if (m.role === "banner") {
-      focusFades.push({ at: m.startSec, dur: 0.14, to: 0 });
-      keys.push({ at: m.startSec, dur: 0.22, ...WIDE_CAM, whip: true });
+      focusFades.push({ at: m.startSec, dur: 0.26, to: 0 });
+      keys.push({ at: m.startSec, dur: 0.42, ...WIDE_CAM, whip: true });
     } else if (m.role === "gag_dual") {
-      focusFades.push({ at: m.startSec, dur: 0.14, to: 0 });
-      keys.push({ at: m.startSec, dur: 0.20, scale: 1.38, x: 960, y: 696, tilt: 0, whip: true });
+      focusFades.push({ at: m.startSec, dur: 0.26, to: 0 });
+      keys.push({ at: m.startSec, dur: 0.38, scale: 1.38, x: 960, y: 696, tilt: 0, whip: true });
       flashes.push({ at: m.startSec + 0.02, color: "#8ab4f8", alpha: 0.12 });
     } else if (m.role === "card") {
-      focusFades.push({ at: m.startSec, dur: 0.10, to: 0 });
-      keys.push({ at: m.startSec, dur: 0.16, ...WIDE_CAM });
+      focusFades.push({ at: m.startSec, dur: 0.18, to: 0 });
+      keys.push({ at: m.startSec, dur: 0.30, ...WIDE_CAM });
       shakes.push({ at: m.startSec + 0.04, dur: 0.38, amp: 16 });
       flashes.push({ at: m.startSec + 0.04, color: "#ff4747", alpha: 0.22 });
     } else {
@@ -221,15 +221,15 @@ function buildTimeline(items: ScriptItem[], fontFamily: string) {
       const { body, emoji } = splitTrailingEmoji(m.text);
       const bodyW = measureTextPx(body, AI_FONT_SIZE, fontFamily);
       const totalW = bodyW + (emoji ? EMOJI_BASE_GAP + EMOJI_BASE_SIZE : 0);
-      focusFades.push({ at: m.startSec, dur: 0.14, to: 0 });
-      keys.push({ at: m.startSec, dur: 0.18, ...THINK_CAM });
+      focusFades.push({ at: m.startSec, dur: 0.26, to: 0 });
+      keys.push({ at: m.startSec, dur: 0.34, ...THINK_CAM });
       const s1Scale = Math.max(1.28, Math.min(2.08, 1380 / Math.max(320, totalW)));
-      focusFades.push({ at: Math.max(m.startSec, replyStart - 0.05), dur: 0.10, to: 1 });
-      keys.push({ at: replyStart, dur: 0.14, scale: s1Scale, x: AI_LEFT_X + totalW / 2, y: AI_CENTER_Y - 10, tilt: 0, whip: true });
+      focusFades.push({ at: Math.max(m.startSec, replyStart - 0.09), dur: 0.18, to: 1 });
+      keys.push({ at: replyStart, dur: 0.26, scale: s1Scale, x: AI_LEFT_X + totalW / 2, y: AI_CENTER_Y - 10, tilt: 0, whip: true });
       if (emoji && mode !== "wide") {
         const s2Scale = mode === "macro" ? 3.22 : mood === "bass_boom" ? 3.10 : 2.98;
         const tilt = mood === "cool_flex" || mood === "smug_pop" ? -1.4 : mood === "angry_hit" || mood === "gasp_shock" ? 1.5 : 0;
-        keys.push({ at: stage2At, dur: 0.12, scale: s2Scale, x: AI_LEFT_X + bodyW + EMOJI_BASE_GAP + EMOJI_EXTRA_GAP + EMOJI_BASE_SIZE / 2 - 66, y: AI_CENTER_Y, tilt, whip: true });
+        keys.push({ at: stage2At, dur: 0.24, scale: s2Scale, x: AI_LEFT_X + bodyW + EMOJI_BASE_GAP + EMOJI_EXTRA_GAP + EMOJI_BASE_SIZE / 2 - 66, y: AI_CENTER_Y, tilt, whip: true });
       }
       if (mood === "bass_boom") { shakes.push({ at: stage2At, dur: 0.34, amp: 16 }); flashes.push({ at: stage2At, color: "#ff5c38", alpha: 0.18 }); }
       else if (mood === "angry_hit") { shakes.push({ at: stage2At, dur: 0.26, amp: 12 }); flashes.push({ at: stage2At, color: "#ff3b3b", alpha: 0.15 }); }
@@ -317,9 +317,9 @@ export const ChatVideo: React.FC = () => {
     }
   }
 
-  const sendPulse = tSec >= lastSendAt && tSec < lastSendAt + 0.22
-    ? interpolate(tSec - lastSendAt, [0, 0.06, 0.22], [1, 0.80, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }) : 1;
-  const cursorOn = Math.floor(tSec * 2.8) % 2 === 0 || isTyping;
+  const sendPulse = tSec >= lastSendAt && tSec < lastSendAt + 0.34
+    ? interpolate(tSec - lastSendAt, [0, 0.09, 0.34], [1, 0.80, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }) : 1;
+  const cursorOn = Math.floor(tSec * 2.0) % 2 === 0 || isTyping;
 
   const visibleFeed = ITEMS.filter((m) => {
     if (m.role === "gag_siri" || m.role === "card") return false;
@@ -335,7 +335,7 @@ export const ChatVideo: React.FC = () => {
     const s2 = activeMsg.startSec + (activeMsg.thinkSec ?? 0.55) + activeMsg.typeSec + STAGE2_DELAY;
     if (tSec >= s2) {
       glowColor = EMOJI_MOOD_GLOW[detectMood(activeMsg)] || "rgba(255,198,66,0.16)";
-      glowOpacity = interpolate(tSec - s2, [0, 0.14], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+      glowOpacity = interpolate(tSec - s2, [0, 0.24], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
     }
   }
   let flashColor = "#ffffff", flashOpacity = 0;
@@ -369,10 +369,10 @@ export const ChatVideo: React.FC = () => {
                 return (
                   <div key={m.id} style={{ alignSelf: "flex-start", width: "100%", display: "flex", flexDirection: "column", gap: 14, opacity: rowOp }}>
                     <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
-                      <SpeakerBadge speaker="chatgpt" note="typing..." /><ThinkingDots color="#ececec" tSec={tSec} speed={15} height={30} />
+                      <SpeakerBadge speaker="chatgpt" note="typing..." /><ThinkingDots color="#ececec" tSec={tSec} speed={10} height={30} />
                     </div>
                     <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
-                      <SpeakerBadge speaker="gemini" note="typing..." /><ThinkingDots color="#8ab4f8" tSec={tSec} speed={17} phase={1.7} height={30} />
+                      <SpeakerBadge speaker="gemini" note="typing..." /><ThinkingDots color="#8ab4f8" tSec={tSec} speed={11.5} phase={1.7} height={30} />
                     </div>
                   </div>
                 );
@@ -412,8 +412,8 @@ export const ChatVideo: React.FC = () => {
                 else if (mood === "cool_flex" || mood === "smug_pop") { rot = -6 * s2Pop + Math.sin(dt * 5) * 2; }
                 else if (mood === "gasp_shock") { rot = Math.sin(dt * 28) * 6 * Math.exp(-2.0 * dt); }
               }
-              const iconsOp = done && !inS2 ? interpolate(tSec - replyEnd, [0, 0.12], [0, 0.72], { extrapolateLeft: "clamp", extrapolateRight: "clamp" })
-                : inS2 ? interpolate(tSec - stage2At, [0, 0.08], [0.72, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }) : 0;
+              const iconsOp = done && !inS2 ? interpolate(tSec - replyEnd, [0, 0.22], [0, 0.72], { extrapolateLeft: "clamp", extrapolateRight: "clamp" })
+                : inS2 ? interpolate(tSec - stage2At, [0, 0.16], [0.72, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }) : 0;
               return (
                 <div key={m.id} style={{ alignSelf: "flex-start", display: "flex", flexDirection: "column", alignItems: "flex-start", opacity: rowOp }}>
                   <SpeakerBadge speaker={spk} />
