@@ -41,6 +41,19 @@ EMOJI_SFX = {
     "\U0001F979": "cry_fail",
     "\U0001F622": "cry_fail",
     "\U0001F494": "cry_fail",
+    "\U0001F92B": "smug_pop",
+    "\U0001F485": "cool_flex",
+    "\u2764": "smug_pop",
+    "\U0001F928": "gasp_shock",
+    "\U0001F607": "smug_pop",
+    "\U0001F970": "smug_pop",
+    "\U0001F3A4": "cool_flex",
+    "\U0001F913": "smug_pop",
+    "\U0001F9EA": "cool_flex",
+    "\U0001F4F8": "gasp_shock",
+    "\U0001F4DE": "gasp_shock",
+    "\U0001F525": "bass_boom",
+    "\U0001F972": "cry_fail",
 }
 
 
@@ -314,6 +327,21 @@ def build_sf2_sfx_pack(sf2, tmp_dir):
         whoosh.append(bp * env * 0.55)
     pack["whoosh"] = whoosh
 
+    # Group-join chime (warm ascending celesta/marimba chord)
+    m = MidiWriter(120)
+    m.program(0, 8)
+    m.program(1, 12)
+    for i, n in enumerate((67, 72, 76, 79)):
+        m.note(0, n, 106, i * 0.055, 0.50)
+        m.note(1, n - 12, 82, i * 0.055, 0.25)
+    pack["join_chime"] = render_midi_to_mono(sf2, m, 0.78, tmp_dir, "join_chime")
+
+    pack["backspace_vars"] = [
+        make_soft_key_tap(91, 1280, 140, "bs1"),
+        make_soft_key_tap(97, 1450, 152, "bs2"),
+        make_soft_key_tap(103, 1360, 134, "bs3"),
+    ]
+
     return pack
 
 
@@ -447,10 +475,53 @@ def main():
         send_pop = get_sfx("send_pop")
         chime = get_sfx("reply_chime")
         whoosh = get_sfx("whoosh")
+        join_chime = get_sfx("join_chime")
+        bs_vars = sf2_pack.get("backspace_vars", type_vars)
         rng = random.Random(2026)
 
         for m in data["messages"]:
-            if m["role"] == "user":
+            role = m["role"]
+            if role == "banner":
+                add_clip(bus, join_chime, m["startSec"] + 0.03, 0.72)
+                continue
+            if role == "gag_siri":
+                chars = max(1, len(m["text"]))
+                last_t = -1.0
+                for i in range(chars):
+                    if m["text"][i] == " ":
+                        continue
+                    t0 = m["startSec"] + (i / chars) * m["typeSec"] + rng.uniform(-0.004, 0.004)
+                    if t0 - last_t < 0.085:
+                        continue
+                    last_t = t0
+                    add_clip(bus, rng.choice(type_vars), t0, rng.uniform(0.17, 0.24))
+                int_at = m["startSec"] + m["typeSec"]
+                add_clip(bus, get_sfx("gasp_shock"), int_at + 0.02, 0.76)
+                add_clip(bus, get_sfx("angry_hit"), int_at + 0.04, 0.45)
+                bs_start = int_at + m.get("interruptSec", 0.85)
+                bs_dur = m.get("backspaceSec", 0.88)
+                for i in range(chars):
+                    add_clip(bus, rng.choice(bs_vars), bs_start + (i / chars) * bs_dur, rng.uniform(0.18, 0.26))
+                continue
+            if role == "gag_dual":
+                st = m["startSec"]
+                add_clip(bus, whoosh, max(0.0, st - 0.04), 0.34)
+                for off, vl in ((0.05, 0.40), (0.28, 0.36), (0.72, 0.32), (1.12, 0.36)):
+                    add_clip(bus, chime, st + off, vl)
+                t_dot = st + 0.10
+                while t_dot < st + m.get("holdSec", 1.85) - 0.15:
+                    add_clip(bus, rng.choice(type_vars), t_dot, rng.uniform(0.11, 0.16))
+                    t_dot += 0.13
+                continue
+            if role == "card":
+                st = m["startSec"]
+                add_clip(bus, whoosh, max(0.0, st - 0.06), 0.48)
+                add_clip(bus, get_sfx("bass_boom"), st + 0.03, 0.92)
+                add_clip(bus, get_sfx("gasp_shock"), st + 0.05, 0.62)
+                if m.get("sfx") == "terminated":
+                    add_clip(bus, get_sfx("cry_fail"), st + 0.68, 0.80)
+                continue
+            if role == "user":
                 chars = max(1, len(m["text"]))
                 last_t = -1.0
                 for i in range(chars):
