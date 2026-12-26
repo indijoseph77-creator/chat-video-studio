@@ -478,6 +478,50 @@ export const ChatVideo: React.FC = () => {
         );
       })()}
 
+      {(() => {
+        const hk = (script as any).hookCard;
+        if (!hk || !hk.text) return null;
+        const dur = Number(hk.durationSec ?? 1.6);
+        if (tSec >= dur) return null;
+        const pop = interpolate(tSec, [0, 0.14, Math.max(0.15, dur - 0.12), dur], [0.88, 1.04, 1.0, 1.0], {
+          extrapolateLeft: "clamp",
+          extrapolateRight: "clamp",
+        });
+        const op = interpolate(tSec, [0, 0.08, Math.max(0.09, dur - 0.08), dur], [0, 1, 1, 0], {
+          extrapolateLeft: "clamp",
+          extrapolateRight: "clamp",
+        });
+        return (
+          <AbsoluteFill
+            style={{
+              backgroundColor: hk.bgColor ?? "#5C0A0A",
+              background: `radial-gradient(circle at 50% 50%, ${hk.bgColor ?? "#7A0D0D"} 0%, #1F0202 85%)`,
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              opacity: op,
+              zIndex: 999,
+              pointerEvents: "none",
+            }}
+          >
+            <div
+              style={{
+                color: hk.textColor ?? "#FFFFFF",
+                fontSize: 132,
+                fontWeight: 900,
+                letterSpacing: 3,
+                textAlign: "center",
+                padding: "0 60px",
+                textShadow: "0 0 42px rgba(255,255,255,0.45), 0 10px 30px rgba(0,0,0,0.75)",
+                transform: `scale(${pop})`,
+                fontFamily: theme.fontFamily,
+              }}
+            >
+              {hk.text}
+            </div>
+          </AbsoluteFill>
+        );
+      })()}
       {flashOpacity > 0.005 && <AbsoluteFill style={{ backgroundColor: flashColor, opacity: flashOpacity, pointerEvents: "none" }} />}
     </AbsoluteFill>
   );
