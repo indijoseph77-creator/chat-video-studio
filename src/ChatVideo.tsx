@@ -479,7 +479,7 @@ export const ChatVideo: React.FC = () => {
       })()}
 
       {(() => {
-        const hk = (script as any).hookCard;
+        const hk = (scriptData as any).hookCard;
         if (!hk || !hk.text) return null;
         const dur = Number(hk.durationSec ?? 1.6);
         if (tSec >= dur) return null;
