@@ -335,7 +335,7 @@ export const ChatVideo: React.FC = () => {
     const s2 = activeMsg.startSec + (activeMsg.thinkSec ?? 0.55) + activeMsg.typeSec + STAGE2_DELAY;
     if (tSec >= s2) {
       glowColor = EMOJI_MOOD_GLOW[detectMood(activeMsg)] || "rgba(255,198,66,0.16)";
-      glowOpacity = interpolate(tSec - s2, [0, 0.24], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+      glowOpacity = 0;
     }
   }
   let flashColor = "#ffffff", flashOpacity = 0;
@@ -443,7 +443,7 @@ export const ChatVideo: React.FC = () => {
               <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke={theme.plusColor} strokeWidth="2.2" strokeLinecap="round" style={{ flexShrink: 0 }}><line x1="12" y1="5" x2="12" y2="19" /><line x1="5" y1="12" x2="19" y2="12" /></svg>
               <div style={{ flex: 1, fontSize: 31, lineHeight: 1.2, color: isTyping ? theme.inputText : theme.inputPlaceholder, whiteSpace: "nowrap", overflow: "hidden", display: "flex", alignItems: "center" }}>
                 <span>{isTyping ? renderInlineMixed(activeInput, 32) : geminiJoined ? "Message ChatGPT & Gemini" : theme.placeholderText}</span>
-                {isTyping && <span style={{ display: "inline-block", width: 3, height: 34, backgroundColor: siriInterrupt ? "#ff4d4f" : theme.inputText, marginLeft: 4, opacity: cursorOn ? 1 : 0, flexShrink: 0 }} />}
+                {isTyping && <span style={{ display: "inline-block", width: 3, height: 34, backgroundColor: siriInterrupt ? "#ff4d4f" : "#3B82F6", marginLeft: 4, opacity: cursorOn ? 1 : 0, flexShrink: 0 }} />}
               </div>
               <div style={{ width: 56, height: 56, borderRadius: 28, backgroundColor: isTyping ? theme.sendActiveBg : theme.sendIdleBg, display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0, transform: `scale(${sendPulse})` }}>
                 <svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke={isTyping ? theme.sendActiveIcon : theme.sendIdleIcon} strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round"><line x1="12" y1="19" x2="12" y2="5" /><polyline points="5 12 12 5 19 12" /></svg>
@@ -494,8 +494,8 @@ export const ChatVideo: React.FC = () => {
         return (
           <AbsoluteFill
             style={{
-              backgroundColor: hk.bgColor ?? "#5C0A0A",
-              background: `radial-gradient(circle at 50% 50%, ${hk.bgColor ?? "#7A0D0D"} 0%, #1F0202 85%)`,
+              backgroundColor: hk.bgColor ?? "#6B0000",
+              background: hk.bgColor ?? "#6B0000",
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
@@ -512,7 +512,7 @@ export const ChatVideo: React.FC = () => {
                 letterSpacing: 3,
                 textAlign: "center",
                 padding: "0 60px",
-                textShadow: "0 0 42px rgba(255,255,255,0.45), 0 10px 30px rgba(0,0,0,0.75)",
+                textShadow: "0 0 48px rgba(255,255,255,0.75), 0 0 18px rgba(255,255,255,0.5)",
                 transform: `scale(${pop})`,
                 fontFamily: theme.fontFamily,
               }}
